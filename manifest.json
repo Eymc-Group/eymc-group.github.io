@@ -43,20 +43,6 @@
       "type": "image/png",
       "label": "WorkStudy Mobile",
       "form_factor": "narrow"
-    },
-    {
-      "src": "img/screenshot-games-wide.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "label": "WorkStudy Games Library",
-      "form_factor": "wide"
-    },
-    {
-      "src": "img/screenshot-games-narrow.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "label": "WorkStudy Games Library (Mobile)",
-      "form_factor": "narrow"
     }
   ],
 
