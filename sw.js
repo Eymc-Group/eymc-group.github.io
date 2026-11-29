@@ -1,7 +1,7 @@
-// WorkStudy Service Worker — v3.21.83
+// WorkStudy Service Worker — v3.21.84
 // Offline-first: cache-then-network for all local assets, network-first for pages
 
-const CACHE_NAME   = "workstudy-v3.21.83";
+const CACHE_NAME   = "workstudy-v3.21.84";
 const OFFLINE_PAGE = "/offline.html";
 const SCOPE        = "https://eymc-group.github.io/";
 
@@ -99,8 +99,8 @@ const PRECACHE_URLS = [
     // Imported games
     "/games/imported/Bad-Parenting-1.html",
     "/games/imported/Bad-Piggies.html",
-    "/games/imported/geometrydash.html",
     "/games/imported/geo/index.html",
+    "/games/imported/geo/index2.html",
     "/games/imported/geo/sw.js",
 ];
 

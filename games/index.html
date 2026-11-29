@@ -58,8 +58,11 @@
                 if (!offline) { card.style.display = ""; return; }
                 // Get the game path from the card's data or aria-label match
                 var name = (card.getAttribute("aria-label") || "").toLowerCase();
-                // Find matching game in window.games
-                var game = window.games && window.games.find(function(g){ return g.name.toLowerCase() === name; });
+                // Find matching game. gamelist.js declares "const games = [...]" at the
+                // top level, which is a lexical global, NOT a window property - so
+                // window.games is always undefined. Fall back to the bare identifier.
+                var list = (typeof games !== "undefined" && games) || window.games;
+                var game = list && list.find(function(g){ return g.name.toLowerCase() === name; });
                 var path = game ? game.path : "";
                 var canPlayOffline = isLocalGame(path) || isSavedOffline(path);
                 card.style.display = canPlayOffline ? "" : "none";
@@ -69,14 +72,23 @@
             var notice = document.getElementById("ws-offline-notice");
             if (notice) notice.style.display = offline ? "block" : "none";
         }
-        applyOfflineUI(!navigator.onLine);
-        updateOfflineNotice(!navigator.onLine);
-        window.addEventListener("online",  function () { applyOfflineUI(false); updateOfflineNotice(false); });
+        function manualOfflineMode() {
+            try { return localStorage.getItem("ws-offline-mode") === "1"; } catch (e) { return false; }
+        }
+        function isOffline() { return !navigator.onLine || manualOfflineMode(); }
+        window.wsIsOffline = isOffline;
+        window.wsApplyOfflineUI = applyOfflineUI;
+        applyOfflineUI(isOffline());
+        updateOfflineNotice(isOffline());
+        window.addEventListener("online",  function () { applyOfflineUI(isOffline()); updateOfflineNotice(isOffline()); });
         window.addEventListener("offline", function () { applyOfflineUI(true);  updateOfflineNotice(true); });
         document.addEventListener("DOMContentLoaded", function () {
-            var off = !navigator.onLine;
+            var off = isOffline();
             applyOfflineUI(off);
             updateOfflineNotice(off);
+            // Re-apply once gamesGrid is actually populated (gamebuttons.js renders async)
+            setTimeout(function () { applyOfflineUI(isOffline()); }, 400);
+            setTimeout(function () { applyOfflineUI(isOffline()); }, 1200);
         });
     })();
     </script>
@@ -196,16 +208,25 @@ function removeImported(idx) {
   renderImported();
 }
 
-// Also filter games by offline mode
+// Also filter games by offline mode (manual toggle OR actually offline).
+// NOTE: this no longer hides the whole #gamesGrid - the head script's
+// applyOfflineUI() already hides individual non-offline-capable cards and
+// keeps every locally-playable game (legacy-games/bennett/imported/gfiles)
+// visible, so turning offline mode on doesn't leave the page empty.
 (function() {
-  if (localStorage.getItem('ws-offline-mode') === '1') {
-    // Hide the main games grid, show only imported games
-    var grid = document.getElementById('gamesGrid');
-    if (grid) { grid.style.display = 'none'; }
+  var manualOffline = localStorage.getItem('ws-offline-mode') === '1';
+  if (manualOffline && navigator.onLine) {
     var notice = document.createElement('p');
     notice.style.cssText = 'text-align:center;opacity:.6;font-size:13px;margin:20px 0;';
-    notice.textContent = '✈️ Offline mode: showing only imported games below.';
+    notice.textContent = '✈️ Offline mode: showing only locally-playable games below.';
     document.querySelector('.searchContainer').after(notice);
+    // Re-run the shared filter now that offline mode is on, even though
+    // navigator.onLine is still true (manual toggle, not a real outage).
+    if (window.wsApplyOfflineUI) {
+      window.wsApplyOfflineUI(true);
+      setTimeout(function () { window.wsApplyOfflineUI(true); }, 400);
+      setTimeout(function () { window.wsApplyOfflineUI(true); }, 1200);
+    }
   }
   renderImported();
 })();

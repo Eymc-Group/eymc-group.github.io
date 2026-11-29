@@ -1,6 +1,6 @@
 {
-  "version": "3.21.83",
-  "releasedAt": "2026-11-22",
-  "changelog": "v3.21.83: Notepad expanded into full dev toolbox (5 tabs, 12 tools). Site moved to eymc-group.github.io root. Music Player + Shorts in sidebar, YT emulator now direct youtube.com iframe, home searchbar redirects to DuckDuckGo or website viewer, 11 proxy options + custom proxy IP, offline overlays on all 38 local games, service worker updated.",
+  "version": "3.21.84",
+  "releasedAt": "2026-11-29",
+  "changelog": "v3.21.84: Fixed offline mode on the Games page hiding every game (window.games vs const games bug), fixed a broken game link (Five Nights at Epstein's), fixed homepage navigation from game cards, synced the service worker's precache list with the real files on disk so all 40 local games cache correctly for offline play, added a Recently Played row + quick-links strip to the homepage, and refreshed the PWA screenshots.",
   "downloadUrl": "https://github.com/Eymc-Group/eymc-group.github.io/archive/refs/heads/root.zip"
 }

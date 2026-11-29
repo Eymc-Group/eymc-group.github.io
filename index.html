@@ -244,6 +244,8 @@
     <script src="js/github-oauth.js" defer></script>
     <script src="js/online.js" defer></script>
     <script src="js/version-check.js" defer></script>
+    <script src="js/gamelist.js" defer></script>
+    <script src="js/gamebuttons.js" defer></script>
     <link rel="stylesheet" href="css/style.css">
     <!-- ── Offline Detection ─────────────────────────────────────────────── -->
     <script>
@@ -524,7 +526,7 @@
 
     <button id="legacyBtn" type="button" onclick="legacyConfirm()">🏛️ Legacy</button>
 
-    <main class="main">
+    <main class="main" style="padding-bottom:90px;">
         <div class="welcome">
             <h2>Welcome To WorkStudy</h2>
             <p id="visitCount">👥 Total Visits: Loading...</p>
@@ -536,6 +538,37 @@
             </div>
             <div id="onlineUsers">🟢 Loading...</div>
             <div id="updateBanner" style="display:none;"></div>
+        </div>
+
+        <!-- Recently Played (populated by gamebuttons.js; hidden until there's history) -->
+        <div id="ws-recently-played" style="display:none;margin:18px 0 0;max-width:900px;margin-left:auto;margin-right:auto;"></div>
+
+        <!-- Quick links to fill the page and give new visitors something to click -->
+        <div class="homepage-quicklinks" style="max-width:900px;margin:22px auto 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+            <a href="games/index.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">🎮</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Browse Games</div>
+            </a>
+            <a href="pages/apps.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">📱</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Apps</div>
+            </a>
+            <a href="pages/movies.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">🎬</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Movies &amp; Shows</div>
+            </a>
+            <a href="pages/music.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">🎵</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Music</div>
+            </a>
+            <a href="pages/notepad.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">📝</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Notepad</div>
+            </a>
+            <a href="pages/website.html" style="flex:1 1 150px;max-width:200px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px 12px;text-align:center;transition:.2s;">
+                <div style="font-size:28px;">🌐</div>
+                <div style="font-size:13px;margin-top:6px;opacity:.85;">Website Viewer</div>
+            </a>
         </div>
     </main>
 
@@ -554,7 +587,7 @@
         border: 1px solid rgba(255,255,255,0.1);
         pointer-events: none;
         letter-spacing: 0.3px;
-    ">v3.21.83</div>
+    ">v3.21.84</div>
 
     <button id="settingsBtn" type="button" aria-controls="customizePanel" aria-expanded="false">⚙️ Settings</button>
 

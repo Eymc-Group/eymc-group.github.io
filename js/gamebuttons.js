@@ -518,7 +518,7 @@
             localStorage.setItem("gameAuthor", game.author || "");
             wsTrackRecentlyPlayed(game);
             if (game.external) window.open(game.path, "_blank");
-            else location.href = "../pages/game.html";
+            else location.href = "/pages/game.html"; // root-relative: works from any page depth (home, games/, pages/)
         });
 
         // Lazy-load cover image via IntersectionObserver
@@ -647,17 +647,21 @@
 
     // ── Render ────────────────────────────────────────────────────────────
     window.addEventListener("load", function () {
-        var grid = document.getElementById("gamesGrid");
-        if (!grid || typeof games === "undefined") return;
+        if (typeof games === "undefined") return;
         injectStyles();
-        grid.classList.add("ws-ios-grid");
-        games.forEach(function(game) { grid.appendChild(buildCard(game)); });
-        // Render recently played row (if container exists in HTML)
+        var grid = document.getElementById("gamesGrid");
+        if (grid) {
+            grid.classList.add("ws-ios-grid");
+            games.forEach(function(game) { grid.appendChild(buildCard(game)); });
+            // Re-apply any active search/category filter after grid is populated
+            if (typeof window.wsRefilter === "function") window.wsRefilter();
+        }
+        // Render recently played row (if container exists in HTML) — works on
+        // any page, not just games/index.html, so the homepage can show it too.
         wsRenderRecentlyPlayed();
-        // Re-apply any active search/category filter after grid is populated
-        if (typeof window.wsRefilter === "function") window.wsRefilter();
     });
 
-    // Expose track function globally
+    // Expose functions globally
     window.wsTrackRecentlyPlayed = wsTrackRecentlyPlayed;
+    window.wsRenderRecentlyPlayed = wsRenderRecentlyPlayed;
 })();
