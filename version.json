@@ -1,6 +1,6 @@
 {
-  "version": "3.21.84",
+  "version": "3.21.85",
   "releasedAt": "2026-11-29",
-  "changelog": "v3.21.84: Fixed offline mode on the Games page hiding every game (window.games vs const games bug), fixed a broken game link (Five Nights at Epstein's), fixed homepage navigation from game cards, synced the service worker's precache list with the real files on disk so all 40 local games cache correctly for offline play, added a Recently Played row + quick-links strip to the homepage, and refreshed the PWA screenshots.",
+  "changelog": "v3.21.85: Added Android TWA scaffolding (.nojekyll, .well-known/assetlinks.json), sw.js now bypasses caching for .apk/.apkm/.aab/.ipa and GitHub Releases downloads so install packages don't stall, added a beta \"Get the App\" section in Settings with direct APK/APKM/AAB download links + install guide, added a beta Socials page (Discord live, other platforms pending real links), and a Gamepad/controller test tool in Developer Tools.",
   "downloadUrl": "https://github.com/Eymc-Group/eymc-group.github.io/archive/refs/heads/root.zip"
 }

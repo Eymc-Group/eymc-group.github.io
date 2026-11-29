@@ -1,7 +1,7 @@
-// WorkStudy Service Worker — v3.21.84
+// WorkStudy Service Worker — v3.21.85
 // Offline-first: cache-then-network for all local assets, network-first for pages
 
-const CACHE_NAME   = "workstudy-v3.21.84";
+const CACHE_NAME   = "workstudy-v3.21.85";
 const OFFLINE_PAGE = "/offline.html";
 const SCOPE        = "https://eymc-group.github.io/";
 
@@ -144,6 +144,15 @@ self.addEventListener("fetch", function (event) {
     if (url.includes("eymc-group.github.io/gfiles/")) return;
     if (url.includes("api.rawg.io")) return;
     if (url.includes("en.wikipedia.org/api")) return;
+
+    // Android/iOS install packages: always let these go straight to the network,
+    // uncached. Intercepting a multi-hundred-MB .apk/.apkm/.aab/.ipa download with
+    // cache.put() can stall or corrupt it, and GitHub Releases/objects redirects
+    // (github.com/.../releases/download/..., objects.githubusercontent.com) are
+    // large binary downloads too.
+    if (/\.(apk|apkm|aab|ipa)(\?|$)/i.test(url)) return;
+    if (url.includes("github.com") && url.includes("/releases/")) return;
+    if (url.includes("objects.githubusercontent.com")) return;
 
     // Only intercept same-origin WorkStudy assets
     if (!url.startsWith(SCOPE) && !url.startsWith("https://eymc-group.github.io")) return;

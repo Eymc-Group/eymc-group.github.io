@@ -554,7 +554,7 @@
         border: 1px solid rgba(255,255,255,0.1);
         pointer-events: none;
         letter-spacing: 0.3px;
-    ">v3.21.84</div>
+    ">v3.21.85</div>
 
     <button id="settingsBtn" type="button" aria-controls="customizePanel" aria-expanded="false">⚙️ Settings</button>
 
@@ -614,6 +614,23 @@
         <hr>
 
         <div class="dropdownHeader">
+            <span>📲 Get the App <span style="font-size:9px;background:#f59e0b;color:#000;padding:1px 5px;border-radius:6px;vertical-align:middle;margin-left:4px;">BETA</span></span>
+            <span class="dropdownArrow" data-dropdown="appDownloadDropdown" aria-expanded="false" role="button" tabindex="0">›</span>
+        </div>
+        <div id="appDownloadDropdown" class="dropdownContent">
+            <p style="font-size:11px;opacity:0.6;margin:0 0 8px;padding:0 4px;">Android installer packages, built from this site. Still in beta — if install fails, use the PWA install option above instead.</p>
+            <a href="https://github.com/Eymc-Group/eymc-group.github.io/releases/latest/download/WorkStudy.apk" download style="display:block;text-decoration:none;"><button type="button">⬇️ Download .apk (Recommended)</button></a>
+            <a href="https://github.com/Eymc-Group/eymc-group.github.io/releases/latest/download/WorkStudy.apkm" download style="display:block;text-decoration:none;"><button type="button">⬇️ Download .apkm (Split Package)</button></a>
+            <a href="https://github.com/Eymc-Group/eymc-group.github.io/releases/latest/download/WorkStudy.aab" download style="display:block;text-decoration:none;"><button type="button">⬇️ Download .aab (App Bundle)</button></a>
+            <a href="https://github.com/Eymc-Group/eymc-group.github.io/releases" target="_blank" rel="noopener" style="display:block;text-decoration:none;"><button type="button">📦 All Releases on GitHub →</button></a>
+            <p style="font-size:11px;opacity:0.5;margin:8px 0 2px;padding:0 4px;"><b>.apk</b> (recommended): tap the downloaded file, allow "Install unknown apps" when prompted.</p>
+            <p style="font-size:11px;opacity:0.5;margin:2px 0;padding:0 4px;"><b>.apkm</b>: needs a split-APK installer app like <b>SAI</b> (Split APKs Installer) or APKMirror Installer.</p>
+            <p style="font-size:11px;opacity:0.5;margin:2px 0 8px;padding:0 4px;"><b>.aab</b>: developer bundle format, not directly installable on a phone — use the .apk instead unless you're packaging for a store.</p>
+        </div>
+
+        <hr>
+
+        <div class="dropdownHeader">
             <span>🧪 Developer Tools</span>
             <span class="dropdownArrow" data-dropdown="devDropdown" aria-expanded="false" role="button" tabindex="0">›</span>
         </div>
@@ -639,6 +656,7 @@
             <button type="button" onclick="const info=['UA: '+navigator.userAgent,'Lang: '+navigator.language,'Online: '+navigator.onLine,'Cookies: '+navigator.cookieEnabled,'HW Concurrency: '+navigator.hardwareConcurrency,'Memory: '+((navigator.deviceMemory||'?')+'GB'),'Platform: '+navigator.platform].join('\n'); alert(info);">🧠 Browser Info</button>
             <button type="button" onclick="const c=document.createElement('canvas');const gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(gl){const ext=gl.getExtension('WEBGL_debug_renderer_info');alert('WebGL ✅\n'+(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'GPU info unavailable'));}else{alert('WebGL ❌');}">🎮 Test WebGL</button>
             <button type="button" onclick="alert('Performance:\nnow: '+performance.now().toFixed(2)+'ms\nentries: '+performance.getEntries().length+'\nmemory: '+((performance.memory ? Math.round(performance.memory.usedJSHeapSize/1048576)+'MB used' : 'N/A')));">📊 Performance Info</button>
+            <button type="button" onclick="const gps=navigator.getGamepads?navigator.getGamepads():[];const c=Array.from(gps).filter(Boolean);alert(c.length?('🎮 '+c.length+' controller(s) connected:\n'+c.map(g=>g.id).join('\n')+'\n\nPress any button to wake it up if it shows 0 axes/buttons.'):'🎮 No controller detected. Connect one (or pair your Quest controllers) and press a button, then try again — browsers only report a gamepad after it sends its first input.');">🎮 Test Gamepad / Controller</button>
             <button type="button" onclick="location.href='pages/devtools.html'">🛠️ Open DevTools Page</button>
         </div>
 
