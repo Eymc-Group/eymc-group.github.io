@@ -414,6 +414,10 @@
         <p style="font-size:12px;opacity:0.5;margin:0 0 6px;">Custom proxy URL (use <code>{url}</code> as placeholder, or just paste a base URL and {url} will be appended):</p>
         <input type="text" id="custom-proxy-input" placeholder="https://myproxy.example.com/?url={url}">
         <p style="font-size:11px;opacity:0.4;margin:0 0 10px;">Example: http://192.168.1.100:8080/?url={url} — works for self-hosted proxies on your LAN</p>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;opacity:0.75;margin:0 0 10px;cursor:pointer;">
+            <input type="checkbox" id="custom-proxy-encode" checked>
+            Encode {url} (<code>https%3A%2F%2Fgoogle.com</code>) instead of raw (<code>https://google.com</code>)
+        </label>
 
         <div class="modal-row">
             <button class="modal-btn primary" onclick="applyCustomProxy()">Apply</button>
@@ -427,6 +431,7 @@
 const HISTORY_KEY  = "ws_browser_history";
 const BOOKMARKS_KEY = "ws_browser_bookmarks";
 const PROXY_KEY     = "ws_browser_proxy";
+const PROXY_ENCODE_KEY = "ws_browser_proxy_encode";
 
 let navStack  = [];
 let navIndex  = -1;
@@ -469,8 +474,10 @@ function sanitizeUrl(raw) {
 function proxyUrl(url) {
     if (proxyMode === "none") return url;
     if (PROXIES[proxyMode]) return PROXIES[proxyMode](url);
-    // custom proxy with {url} placeholder
-    return proxyMode.replace("{url}", encodeURIComponent(url));
+    // custom proxy with {url} placeholder - encode or raw, per the toggle
+    let encodeIt = true;
+    try { encodeIt = localStorage.getItem(PROXY_ENCODE_KEY) !== "0"; } catch(e){}
+    return proxyMode.replace("{url}", encodeIt ? encodeURIComponent(url) : url);
 }
 
 // ── Status ────────────────────────────────────────────────────────────────
@@ -721,8 +728,20 @@ function applyCustomProxy() {
     if (!val.includes("{url}")) {
         val = val.replace(/\/?$/, "") + "?url={url}";
     }
+    try {
+        localStorage.setItem(PROXY_ENCODE_KEY, document.getElementById("custom-proxy-encode").checked ? "1" : "0");
+    } catch(e){}
     setProxy(val);
 }
+
+// Restore the encode-toggle checkbox state when the proxy modal opens
+try {
+    const savedEncode = localStorage.getItem(PROXY_ENCODE_KEY);
+    document.addEventListener("DOMContentLoaded", () => {
+        const cb = document.getElementById("custom-proxy-encode");
+        if (cb && savedEncode === "0") cb.checked = false;
+    });
+} catch(e){}
 
 const PROXY_LABELS = {
     none:       "🔓 None",
