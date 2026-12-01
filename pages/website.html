@@ -328,7 +328,22 @@
     </div>
 
     <button class="nav-btn" title="Bookmarks" onclick="toggleBookmarks()">⭐</button>
+    <button class="nav-btn" id="read-page-btn" title="Read Page: extract the readable text/article content from the loaded page" onclick="readPage()">📄</button>
     <button class="nav-btn" title="Open in new tab" onclick="openNewTab()">&#10697;</button>
+</div>
+
+<!-- Read Page panel -->
+<div id="read-page-panel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;">
+  <div style="background:var(--card,#1e293b);color:var(--text,#e2e8f0);width:min(680px,92vw);max-height:82vh;border-radius:14px;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <strong id="read-page-title" style="font-size:14px;">📄 Page Text</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="nav-btn" title="Copy text" onclick="copyReadPage()">📋</button>
+        <button class="nav-btn" title="Close" onclick="closeReadPage()">✖</button>
+      </div>
+    </div>
+    <div id="read-page-body" style="padding:16px 18px;overflow-y:auto;font-size:13.5px;line-height:1.6;white-space:pre-wrap;"></div>
+  </div>
 </div>
 
 <!-- Bookmarks bar -->
@@ -642,6 +657,8 @@ function loadUrl(url, addToNav) {
 }
 
 function doIframe(url) {
+    lastFetchedHtml = null;
+    lastFetchedUrl  = null;
     document.getElementById("placeholder").style.display = "none";
     document.getElementById("fetchFrame").style.display  = "none";
     const frame = document.getElementById("websiteFrame");
@@ -654,6 +671,9 @@ function doIframe(url) {
     frame.onload = () => setStatus("✅ " + url, "ok");
     frame.onerror = () => setStatus("❌ Blocked by X-Frame-Options — try Fetch or Proxy mode", "error");
 }
+
+let lastFetchedHtml = null;
+let lastFetchedUrl  = null;
 
 async function doFetch(url, overrideProxy) {
     setStatus("⏳ Fetching…");
@@ -690,10 +710,73 @@ async function doFetch(url, overrideProxy) {
         ff.src = blobUrl;
         ff.style.display = "";
         setStatus("✅ Fetched: " + url, "ok");
+        lastFetchedHtml = html;
+        lastFetchedUrl  = url;
     } catch (e) {
         setStatus("❌ " + (e.message || "network error") + " — trying iFrame fallback…", "error");
         setTimeout(() => doIframe(url), 300);
     }
+}
+
+// ── Read Page (extract readable text, like how an AI "reads" a page) ───────
+function htmlToReadableText(html, docTitle) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll("script, style, noscript, svg, iframe, nav, footer").forEach(el => el.remove());
+    const title = docTitle || (doc.querySelector("title") ? doc.querySelector("title").textContent.trim() : "");
+    let text = (doc.body ? doc.body.innerText : doc.documentElement.textContent) || "";
+    text = text.replace(/\n{3,}/g, "\n\n").replace(/[ \t]{2,}/g, " ").trim();
+    return { title, text };
+}
+
+function readPage() {
+    const method = document.getElementById("method-select").value;
+    const panel  = document.getElementById("read-page-panel");
+    const body   = document.getElementById("read-page-body");
+    const titleEl = document.getElementById("read-page-title");
+
+    // Preferred: we fetched the raw HTML ourselves (Fetch/Proxy/AllOrigins modes)
+    if (lastFetchedHtml) {
+        const { title, text } = htmlToReadableText(lastFetchedHtml);
+        titleEl.textContent = "📄 " + (title || lastFetchedUrl || "Page Text");
+        body.textContent = text || "(No readable text found on this page.)";
+        panel.style.display = "flex";
+        return;
+    }
+
+    // Fallback: try to read the live iFrame directly (only works for same-origin content)
+    if (method === "iframe") {
+        try {
+            const frame = document.getElementById("websiteFrame");
+            const doc = frame.contentDocument;
+            if (!doc) throw new Error("blocked");
+            const { title, text } = htmlToReadableText(doc.documentElement.outerHTML, doc.title);
+            titleEl.textContent = "📄 " + (title || "Page Text");
+            body.textContent = text || "(No readable text found on this page.)";
+            panel.style.display = "flex";
+            return;
+        } catch (e) {
+            body.textContent = "Can't read this page directly — the browser blocks reading cross-site iframe content for security.\n\nSwitch the load method to 📥 Fetch (or 🛡️ Proxy / 🌐 AllOrigins) and reload the page, then try Read Page again.";
+            titleEl.textContent = "📄 Page Text";
+            panel.style.display = "flex";
+            return;
+        }
+    }
+
+    body.textContent = "Load a page first (try 📥 Fetch mode), then press this button again.";
+    titleEl.textContent = "📄 Page Text";
+    panel.style.display = "flex";
+}
+
+function closeReadPage() {
+    document.getElementById("read-page-panel").style.display = "none";
+}
+
+function copyReadPage() {
+    const text = document.getElementById("read-page-body").textContent;
+    navigator.clipboard?.writeText(text).then(
+        () => setStatus("📋 Copied page text to clipboard", "ok"),
+        () => {}
+    );
 }
 
 // ── New tab ───────────────────────────────────────────────────────────────
