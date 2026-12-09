@@ -267,8 +267,49 @@
         "world's hardest game 2":       ["platformer","puzzle"],
     };
 
+    // Categories stored on the game entries themselves (gamelist.js `category` field)
+    var DATA_CATS = null;
+    function buildDataCats() {
+        DATA_CATS = {};
+        if (typeof games === "undefined") return;
+        games.forEach(function (g) {
+            if (g && g.name && g.category) {
+                DATA_CATS[g.name.toLowerCase().trim()] = Array.isArray(g.category) ? g.category : [g.category];
+            }
+        });
+    }
+
     function getCats(name) {
-        return CAT_MAP[name.toLowerCase()] || ["arcade"];
+        if (!DATA_CATS) buildDataCats();
+        var k = name.toLowerCase().trim();
+        return DATA_CATS[k] || CAT_MAP[k] || ["arcade"];
+    }
+
+    // Total games per category (counts every game in gamelist.js)
+    function countByCategory() {
+        var counts = { all: 0 };
+        CATEGORIES.forEach(function (c) { counts[c.id] = 0; });
+        if (typeof games === "undefined") return counts;
+        games.forEach(function (g) {
+            counts.all++;
+            getCats(g.name).forEach(function (c) { if (counts[c] !== undefined) counts[c]++; });
+        });
+        return counts;
+    }
+
+    function updateTabCounts() {
+        var counts = countByCategory();
+        document.querySelectorAll("#ws-cat-tabs button").forEach(function (b) {
+            var cat = CATEGORIES.filter(function (c) { return c.id === b.dataset.cat; })[0];
+            if (!cat) return;
+            b.innerHTML = "";
+            b.appendChild(document.createTextNode(cat.label + " "));
+            var badge = document.createElement("span");
+            badge.className = "ws-cat-count";
+            badge.textContent = (counts[cat.id] || 0).toLocaleString();
+            badge.style.cssText = "display:inline-block;margin-left:2px;padding:1px 7px;border-radius:10px;background:rgba(0,0,0,0.3);font-size:11px;font-weight:600;";
+            b.appendChild(badge);
+        });
     }
 
     // ── Active state ──────────────────────────────────────────────────────────
@@ -323,6 +364,13 @@
         });
 
         searchContainer.parentNode.insertBefore(tabBar, searchContainer);
+
+        var shownEl = document.createElement("div");
+        shownEl.id = "ws-shown-count";
+        shownEl.style.cssText = "text-align:center;font-size:12px;opacity:0.6;padding:4px 12px 0;";
+        searchContainer.parentNode.insertBefore(shownEl, searchContainer.nextSibling);
+
+        updateTabCounts();
     }
 
     // ── Filter logic (search + category combined) ────────────────────────────
@@ -351,6 +399,12 @@
         var noResults = document.getElementById("searchNoResults");
         if (noResults) {
             noResults.style.display = ((q || activeCategory !== "all") && shown === 0) ? "block" : "none";
+        }
+
+        var shownEl = document.getElementById("ws-shown-count");
+        if (shownEl) {
+            var visibleCards = cards.filter(function (c) { return c.style.display !== "none"; }).length;
+            shownEl.textContent = "Showing " + visibleCards.toLocaleString() + " game" + (visibleCards === 1 ? "" : "s");
         }
     }
 

@@ -353,23 +353,23 @@
     function makeCanvasPlaceholder(name) {
         try {
             var c = document.createElement("canvas");
-            c.width = 72; c.height = 72;
+            c.width = 160; c.height = 160;
             var ctx = c.getContext("2d");
             var h = 0;
             for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) & 0xffff;
             var hue = h % 360;
-            var g = ctx.createLinearGradient(0, 0, 72, 72);
+            var g = ctx.createLinearGradient(0, 0, 160, 160);
             g.addColorStop(0, "hsl(" + hue + ",65%,30%)");
             g.addColorStop(1, "hsl(" + ((hue+50)%360) + ",75%,15%)");
             ctx.fillStyle = g;
-            ctx.roundRect ? ctx.roundRect(0, 0, 72, 72, 18) : ctx.rect(0, 0, 72, 72);
+            ctx.roundRect ? ctx.roundRect(0, 0, 160, 160, 36) : ctx.rect(0, 0, 160, 160);
             ctx.fill();
             // Letter
             ctx.fillStyle = "rgba(255,255,255,0.9)";
-            ctx.font = "bold 28px system-ui, sans-serif";
+            ctx.font = "bold 64px system-ui, sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(name[0].toUpperCase(), 36, 36);
+            ctx.fillText(name[0].toUpperCase(), 80, 80);
             return c.toDataURL("image/png");
         } catch(e) { return null; }
     }
@@ -470,9 +470,36 @@
         style.id = "ws-gamecard-styles";
         style.textContent = "\n            .ws-game-icon {\n                display: flex;\n                flex-direction: column;\n                align-items: center;\n                gap: 6px;\n                width: 90px;\n                cursor: pointer;\n                background: none;\n                border: none;\n                padding: 4px 2px;\n                border-radius: 4px;\n                transition: transform 0.12s, opacity 0.12s;\n                font-family: system-ui, sans-serif;\n                -webkit-tap-highlight-color: transparent;\n            }\n            .ws-game-icon:hover { transform: scale(1.06); }\n            .ws-game-icon:active { transform: scale(0.93); opacity: 0.75; }\n\n            .ws-icon-img {\n                width: 72px;\n                height: 72px;\n                border-radius: 18px;\n                overflow: hidden;\n                position: relative;\n                flex-shrink: 0;\n                box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.08);\n            }\n\n            .ws-icon-bg {\n                width: 100%; height: 100%;\n                display: flex; align-items: center; justify-content: center;\n                font-size: 32px;\n                transition: opacity 0.3s;\n            }\n\n            .ws-icon-cover {\n                position: absolute; inset: 0;\n                background-size: cover;\n                background-position: center;\n                border-radius: 18px;\n                opacity: 0;\n                transition: opacity 0.4s;\n            }\n            .ws-icon-cover.loaded { opacity: 1; }\n\n            /* shine gloss overlay */\n            .ws-icon-img::after {\n                content: '';\n                position: absolute; inset: 0;\n                border-radius: 18px;\n                background: linear-gradient(160deg, rgba(255,255,255,0.18) 0%, transparent 55%);\n                pointer-events: none;\n                z-index: 2;\n            }\n\n            .ws-icon-dl {\n                position: absolute;\n                bottom: 4px; right: 4px;\n                width: 22px; height: 22px;\n                border-radius: 50%;\n                border: none;\n                background: rgba(0,0,0,0.65);\n                color: #fff;\n                font-size: 10px;\n                cursor: pointer;\n                display: flex; align-items: center; justify-content: center;\n                z-index: 3;\n                transition: background 0.15s, transform 0.1s;\n            }\n            .ws-icon-dl:hover { background: rgba(124,58,237,0.9); transform: scale(1.15); }\n\n            .ws-icon-name {\n                font-size: 11px;\n                font-weight: 500;\n                color: var(--text, #e2e8f0);\n                text-align: center;\n                line-height: 1.2;\n                max-width: 80px;\n                overflow: hidden;\n                display: -webkit-box;\n                -webkit-line-clamp: 2;\n                -webkit-box-orient: vertical;\n                word-break: break-word;\n            }\n\n            /* grid override when ios mode is active */\n            #gamesGrid.ws-ios-grid {\n                display: flex;\n                flex-wrap: wrap;\n                gap: 16px 8px;\n                padding: 16px 12px;\n                justify-content: flex-start;\n            }\n        ";
         document.head.appendChild(style);
+
+        // Bigger icons (overrides the sizes above)
+        var big = document.createElement("style");
+        big.id = "ws-gamecard-big";
+        big.textContent =
+            ".ws-game-icon{width:140px;gap:8px}" +
+            ".ws-icon-img{width:120px;height:120px;border-radius:28px}" +
+            ".ws-icon-cover,.ws-icon-img::after{border-radius:28px}" +
+            ".ws-icon-bg{font-size:52px}" +
+            ".ws-icon-dl{width:28px;height:28px;font-size:12px;bottom:6px;right:6px}" +
+            ".ws-icon-name{font-size:13px;max-width:132px}" +
+            "#gamesGrid.ws-ios-grid{gap:22px 12px;padding:20px 14px}";
+        document.head.appendChild(big);
     }
 
     // ── Build a card ──────────────────────────────────────────────────────
+    // Local icon lookup by game name (recently-played entries don't store the image)
+    var IMG_BY_NAME = null;
+    function lookupImage(name) {
+        if (!IMG_BY_NAME) {
+            IMG_BY_NAME = {};
+            if (typeof games !== "undefined") {
+                games.forEach(function (g) {
+                    if (g.image) IMG_BY_NAME[g.name.toLowerCase().trim()] = g.image;
+                });
+            }
+        }
+        return IMG_BY_NAME[(name || "").toLowerCase().trim()] || null;
+    }
+
     function buildCard(game) {
         var btn = document.createElement("button");
         btn.className = "ws-game-icon";
@@ -525,7 +552,8 @@
         var obs = new IntersectionObserver(function(entries) {
             if (!entries[0].isIntersecting) return;
             obs.disconnect();
-            fetchGameImage(game.name).then(function(src) {
+            var direct = game.image || lookupImage(game.name);
+            (direct ? Promise.resolve(direct) : fetchGameImage(game.name)).then(function(src) {
                 if (!src) return;
                 if (src.startsWith("data:")) {
                     // Canvas placeholder — apply directly
@@ -537,7 +565,16 @@
                         cover.style.backgroundImage = "url('" + src + "')";
                         cover.classList.add("loaded");
                     };
-                    img.onerror = function() {};
+                    img.onerror = function() {
+                        // Local icon missing: fall back to the online lookup / placeholder
+                        if (direct && src === direct) {
+                            fetchGameImage(game.name).then(function(s2) {
+                                if (!s2) return;
+                                cover.style.backgroundImage = "url('" + s2 + "')";
+                                cover.classList.add("loaded");
+                            });
+                        }
+                    };
                     img.src = src;
                 }
             });
