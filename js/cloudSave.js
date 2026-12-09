@@ -21,8 +21,8 @@
             "auth-token"
         ]);
 
-    // Auto-save interval: every 5 minutes while logged in
-    const AUTO_SAVE_INTERVAL_MS = 5 * 60 * 1000;
+    // Auto-save interval: every 30 minutes while logged in
+    const AUTO_SAVE_INTERVAL_MS = 30 * 60 * 1000;
     const LAST_SAVED_KEY = "workstudy-last-cloud-save";
 
     class CloudSaveManager {
@@ -1908,7 +1908,7 @@
         // Show last saved timestamp on load
         cloudSave.updateLastSavedLabel();
 
-        // Auto-save every 5 minutes if logged in
+        // Auto-save every 30 minutes if logged in
         setInterval(function () {
             const token = cloudSave.getAuthToken();
             if (token) cloudSave.saveProgress();

@@ -2,7 +2,7 @@
   "name": "WorkStudy",
   "short_name": "WorkStudy",
   "description": "150+ free unblocked browser games, cloud saves, leaderboard, themes and web utilities — no download required.",
-  "version": "3.21.87",
+  "version": "3.21.88",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
