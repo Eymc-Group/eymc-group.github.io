@@ -1,6 +1,6 @@
 {
-  "version": "3.21.88",
+  "version": "3.21.89",
   "releasedAt": "2026-12-09",
-  "changelog": "v3.21.88: Cloud auto-save now runs every 30 minutes instead of 5.",
+  "changelog": "v3.21.89: Cloud saves limited to 10 MB; if a manual save fails, a WorkStudy_backup.json backup downloads to the device.",
   "downloadUrl": "https://github.com/Eymc-Group/eymc-group.github.io/archive/refs/heads/root.zip"
 }

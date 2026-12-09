@@ -24,6 +24,7 @@
     // Auto-save interval: every 30 minutes while logged in
     const AUTO_SAVE_INTERVAL_MS = 30 * 60 * 1000;
     const LAST_SAVED_KEY = "workstudy-last-cloud-save";
+    const CLOUD_LIMIT_BYTES = 10 * 1024 * 1024; // 10 MB cloud save limit
 
     class CloudSaveManager {
         constructor(apiUrl) {
@@ -1537,7 +1538,34 @@
             }
         }
 
-        async saveProgress() {
+        // Fallback: download the backup to the user's Downloads folder.
+        // Browsers can't pick a folder like Downloads/WorkStudy, so it lands
+        // in Downloads as WorkStudy_backup.json (restorable via Import).
+        downloadBackupFile(saveData) {
+            try {
+                const blob = new Blob(
+                    [JSON.stringify({ saveData: saveData, exportedAt: new Date().toISOString() })],
+                    { type: "application/json" }
+                );
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "WorkStudy_backup.json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+                return true;
+            } catch (err) {
+                console.error("Backup download failed:", err);
+                return false;
+            }
+        }
+
+        async saveProgress(options) {
+            const auto = Boolean(options && options.auto);
+            let result = null;
+
             const session =
                 this.getAuthenticatedSession();
 
@@ -1551,17 +1579,17 @@
             );
 
             try {
-                const result =
+                result =
                     await this
                         .collectSaveData();
 
                 const body =
                     JSON.stringify({ saveData: result.saveData });
 
-                if (body.length > 24 * 1024 * 1024) {
+                if (body.length > CLOUD_LIMIT_BYTES) {
                     throw new Error(
                         "Your save is " + this.formatBytes(body.length) +
-                        ", over the 24 MB cloud limit. Use Export to file instead."
+                        ", over the 10 MB cloud limit."
                     );
                 }
 
@@ -1620,13 +1648,18 @@
                     error
                 );
 
-                this.updateStatus(
+                let message =
                     `❌ ${
                         error.message ||
                         "Failed to save progress."
-                    }`,
-                    "error"
-                );
+                    }`;
+
+                // Manual save failed: keep the user's data safe on their device.
+                if (!auto && result && this.downloadBackupFile(result.saveData)) {
+                    message += " Backup downloaded to your Downloads folder (WorkStudy_backup.json).";
+                }
+
+                this.updateStatus(message, "error");
             }
         }
 
@@ -1911,7 +1944,7 @@
         // Auto-save every 30 minutes if logged in
         setInterval(function () {
             const token = cloudSave.getAuthToken();
-            if (token) cloudSave.saveProgress();
+            if (token) cloudSave.saveProgress({ auto: true });
         }, AUTO_SAVE_INTERVAL_MS);
 
         // Best-effort save on page unload
