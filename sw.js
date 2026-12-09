@@ -1,7 +1,7 @@
-// WorkStudy Service Worker — v3.21.86
+// WorkStudy Service Worker — v3.21.87
 // Offline-first: cache-then-network for all local assets, network-first for pages
 
-const CACHE_NAME   = "workstudy-v3.21.86";
+const CACHE_NAME   = "workstudy-v3.21.87";
 const OFFLINE_PAGE = "/offline.html";
 const SCOPE        = "https://eymc-group.github.io/";
 

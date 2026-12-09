@@ -1,6 +1,6 @@
 {
-  "version": "3.21.86",
+  "version": "3.21.87",
   "releasedAt": "2026-12-09",
-  "changelog": "v3.21.86: Fixed login and signup (API routes and Turnstile token field now match the worker).",
+  "changelog": "v3.21.87: Fixed cloud saves (worker now streams uploads; clearer message when a save is over the 24 MB limit).",
   "downloadUrl": "https://github.com/Eymc-Group/eymc-group.github.io/archive/refs/heads/root.zip"
 }

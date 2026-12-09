@@ -1555,6 +1555,16 @@
                     await this
                         .collectSaveData();
 
+                const body =
+                    JSON.stringify({ saveData: result.saveData });
+
+                if (body.length > 24 * 1024 * 1024) {
+                    throw new Error(
+                        "Your save is " + this.formatBytes(body.length) +
+                        ", over the 24 MB cloud limit. Use Export to file instead."
+                    );
+                }
+
                 const response =
                     await fetch(
                         `${this.apiUrl}/api/save-progress`,
@@ -1568,12 +1578,7 @@
                                     true
                                 ),
 
-                            body:
-                                JSON.stringify({
-                                    saveData:
-                                        result
-                                            .saveData
-                                })
+                            body: body
                         }
                     );
 
@@ -1599,7 +1604,7 @@
                         .indexedDB
                         .length;
 
-                const sizeBytes = JSON.stringify(result.saveData).length;
+                const sizeBytes = body.length;
                 const now = new Date().toISOString();
                 try { localStorage.setItem(LAST_SAVED_KEY, now); } catch {}
                 this.updateLastSavedLabel();
