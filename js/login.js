@@ -2,7 +2,7 @@
     "use strict";
 
     const API_URL =
-        "https://workstudy-api.354271744.workers.dev/auth/login";
+        "https://workstudy-api.354271744.workers.dev/login";
 
     function initializeLogin() {
         const loginInput =

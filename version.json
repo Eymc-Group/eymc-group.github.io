@@ -1,6 +1,6 @@
 {
-  "version": "3.21.85",
-  "releasedAt": "2026-11-29",
-  "changelog": "v3.21.85: Added Android TWA scaffolding (.nojekyll, .well-known/assetlinks.json), sw.js now bypasses caching for .apk/.apkm/.aab/.ipa and GitHub Releases downloads so install packages don't stall, added a beta \"Get the App\" section in Settings with direct APK/APKM/AAB download links + install guide, added a beta Socials page (Discord live, other platforms pending real links), and a Gamepad/controller test tool in Developer Tools.",
+  "version": "3.21.86",
+  "releasedAt": "2026-12-09",
+  "changelog": "v3.21.86: Fixed login and signup (API routes and Turnstile token field now match the worker).",
   "downloadUrl": "https://github.com/Eymc-Group/eymc-group.github.io/archive/refs/heads/root.zip"
 }

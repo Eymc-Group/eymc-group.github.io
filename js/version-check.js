@@ -13,7 +13,7 @@
     "use strict";
 
     // ── Bundled version (update this when packaging a new offline zip) ──────
-    const BUNDLED_VERSION = "3.21.85";
+    const BUNDLED_VERSION = "3.21.86";
 
     // Only run when offline (file://) or on a custom non-GitHub domain
     const host = location.hostname;
