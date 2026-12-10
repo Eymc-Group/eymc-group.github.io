@@ -91,3 +91,6 @@ This folder contains notes, unfinished work, and session context for Claude AI s
   - `/stats/visit` — POST visit record
   - `/leaderboard` — GET leaderboard data
   - `/online/count` — GET online user count
+
+---
+✍️ 2026-12-10 (Claude): added ✏️ Edit mode (`js/editmode.js`): per-visitor shape/color/move/delete, saved in localStorage; top-right, slides left if occupied. On home, games and main content pages only. sw cache → 3.21.90.

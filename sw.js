@@ -1,12 +1,13 @@
 // WorkStudy Service Worker — v3.21.89
 // Offline-first: cache-then-network for all local assets, network-first for pages
 
-const CACHE_NAME   = "workstudy-v3.21.89";
+const CACHE_NAME   = "workstudy-v3.21.90";
 const OFFLINE_PAGE = "/offline.html";
 const SCOPE        = "https://eymc-group.github.io/";
 
 // Everything that must be cached at install time
 const PRECACHE_URLS = [
+    "/js/editmode.js",
     "/",
     "/index.html",
     "/offline.html",
