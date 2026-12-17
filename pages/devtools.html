@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>DevTools – WorkStudy | JSON, Base64, UUID, Hash &amp; More</title>
+    <title>DevTools – Broosket | JSON, Base64, UUID, Hash &amp; More</title>
     <meta name="description" content="Free browser-based dev tools — JSON formatter, Base64 encoder, UUID generator, SHA-256 hash, regex tester, color converter, URL parser and more.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://eymc-group.github.io/pages/devtools.html">
@@ -158,7 +158,7 @@
 
         <div class="dt-card">
             <div class="dt-card-title">🚦 CORS Test</div>
-            <div class="dt-card-desc">Test CORS to the WorkStudy API endpoint.</div>
+            <div class="dt-card-desc">Test CORS to the Broosket API endpoint.</div>
             <button class="dt-btn" onclick="runCORSTest()">Run</button>
             <div class="dt-result" id="corsResult">—</div>
         </div>
@@ -232,7 +232,7 @@
 
         <div class="dt-card">
             <div class="dt-card-title">🚀 Service Worker Status</div>
-            <div class="dt-card-desc">Check if the WorkStudy service worker is registered and active.</div>
+            <div class="dt-card-desc">Check if the Broosket service worker is registered and active.</div>
             <button class="dt-btn" onclick="runSWTest()">Run</button>
             <div class="dt-result" id="swResult">—</div>
         </div>
@@ -262,7 +262,7 @@
 
         <div class="dt-card">
             <div class="dt-card-title">📲 PWA Install State</div>
-            <div class="dt-card-desc">Check if WorkStudy is installed as a PWA and manifest details.</div>
+            <div class="dt-card-desc">Check if Broosket is installed as a PWA and manifest details.</div>
             <button class="dt-btn" onclick="runPWATest()">Run</button>
             <div class="dt-result" id="pwaResult">—</div>
         </div>
@@ -391,8 +391,8 @@
             const ws = new WebSocket("wss://echo.websocket.org/");
             const t = Date.now();
             ws.onopen = function () {
-                ws.send("WorkStudy ping");
-                res("wsResult", "✅ Connected in " + (Date.now()-t) + "ms\nSent: WorkStudy ping");
+                ws.send("Broosket ping");
+                res("wsResult", "✅ Connected in " + (Date.now()-t) + "ms\nSent: Broosket ping");
             };
             ws.onmessage = function (e) {
                 res("wsResult", "✅ Echo received in " + (Date.now()-t) + "ms\nMessage: " + e.data, "ok");
@@ -409,7 +409,7 @@
         res("corsResult", "Testing CORS…");
         const t = Date.now();
         try {
-            const r = await fetch("https://workstudy-api.354271744.workers.dev/online/count", { cache: "no-store" });
+            const r = await fetch("https://broosket-api.354271744.workers.dev/online/count", { cache: "no-store" });
             const data = await r.json();
             res("corsResult", "✅ CORS OK in " + (Date.now()-t) + "ms\nStatus: " + r.status + "\nResponse: " + JSON.stringify(data), "ok");
         } catch(e) {
@@ -470,7 +470,7 @@
     async function runClipboardTest() {
         try {
             if (!navigator.clipboard) return res("clipResult", "❌ Clipboard API not supported", "err");
-            await navigator.clipboard.writeText("WorkStudy DevTools test 🛠️");
+            await navigator.clipboard.writeText("Broosket DevTools test 🛠️");
             const text = await navigator.clipboard.readText();
             res("clipResult", "✅ Read/write OK\nContent: " + text, "ok");
         } catch(e) {
@@ -495,7 +495,7 @@
         if (!("Notification" in window)) return res("notifResult", "❌ Notifications not supported", "err");
         const perm = await Notification.requestPermission();
         if (perm === "granted") {
-            new Notification("WorkStudy DevTools 🛠️", { body: "Notifications work!", icon: "../img/favicon.png" });
+            new Notification("Broosket DevTools 🛠️", { body: "Notifications work!", icon: "../img/favicon.png" });
             res("notifResult", "✅ Permission: granted\nNotification sent!", "ok");
         } else {
             res("notifResult", "⚠️ Permission: " + perm, "warn");
@@ -579,7 +579,7 @@
             ctx.fillStyle = "#6366f1";
             ctx.fillRect(0, 0, 200, 60);
             ctx.fillStyle = "white";
-            ctx.fillText("WorkStudy 🛠️ Fingerprint", 2, 2);
+            ctx.fillText("Broosket 🛠️ Fingerprint", 2, 2);
             ctx.strokeStyle = "#fb923c";
             ctx.arc(80, 40, 15, 0, Math.PI * 2);
             ctx.stroke();

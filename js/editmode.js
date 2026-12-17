@@ -183,11 +183,11 @@
         window.addEventListener(t, function () { if (drag && drag.moved) save(); drag = null; }, true);
     });
 
-    // follow the saved "workstudy-theme" (colors come from color.js's table)
+    // follow the saved "broosket-theme" (colors come from color.js's table)
     var themes = typeof THEMES !== "undefined" ? THEMES : null;
     function paint() {
         if (!themes) return;
-        var name; try { name = localStorage.getItem("workstudy-theme"); } catch (e) {}
+        var name; try { name = localStorage.getItem("broosket-theme"); } catch (e) {}
         var t = themes[name] || themes.purple;
         [btn, bar].forEach(function (el) {
             ["c1", "c2", "panel"].forEach(function (k) { el.style.setProperty("--ws-" + k, t[k]); });

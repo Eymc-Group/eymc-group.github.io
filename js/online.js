@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    const API = "https://workstudy-api.354271744.workers.dev";
+    const API = "https://broosket-api.354271744.workers.dev";
 
     function getSessionId() {
         try {
@@ -17,7 +17,7 @@
     }
 
     function getToken() {
-        try { return localStorage.getItem("workstudy-token"); } catch { return null; }
+        try { return localStorage.getItem("broosket-token"); } catch { return null; }
     }
 
     function getGamesPlayed() {

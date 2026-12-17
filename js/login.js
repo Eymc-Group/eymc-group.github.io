@@ -2,7 +2,7 @@
     "use strict";
 
     const API_URL =
-        "https://workstudy-api.354271744.workers.dev/login";
+        "https://broosket-api.354271744.workers.dev/login";
 
     function initializeLogin() {
         const loginInput =
@@ -128,13 +128,13 @@
                 let saved = false;
 
                 if (
-                    window.WorkStudyAuth &&
-                    typeof window.WorkStudyAuth
+                    window.BroosketAuth &&
+                    typeof window.BroosketAuth
                         .setCurrentUser ===
                         "function"
                 ) {
                     saved =
-                        window.WorkStudyAuth
+                        window.BroosketAuth
                             .setCurrentUser(
                                 account
                             );
@@ -142,18 +142,18 @@
 
                 if (!saved) {
                     localStorage.setItem(
-                        "workstudy-user",
+                        "broosket-user",
                         JSON.stringify(account)
                     );
                 }
 
                 localStorage.setItem(
-                    "workstudy-account",
+                    "broosket-account",
                     JSON.stringify(account)
                 );
 
                 localStorage.setItem(
-                    "workstudy-token",
+                    "broosket-token",
                     data.token
                 );
 
@@ -206,7 +206,7 @@
             githubLoginBtn.addEventListener("click", function () {
                 sessionStorage.setItem("gh-oauth-intent", "login");
                 window.location.href =
-                    "https://workstudy-api.354271744.workers.dev/auth/github?intent=login";
+                    "https://broosket-api.354271744.workers.dev/auth/github?intent=login";
             });
         }
 

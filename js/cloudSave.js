@@ -2,19 +2,19 @@
     "use strict";
 
     const DEFAULT_API_URL =
-        "https://workstudy-saves.354271744.workers.dev";
+        "https://broosket-saves.354271744.workers.dev";
 
     const BACKUP_PREFIX =
-        "__workstudy_backup_";
+        "__broosket_backup_";
 
     const CHUNK_SIZE =
         90000;
 
     const BLOCKED_KEYS =
         new Set([
-            "workstudy-user",
-            "workstudy-account",
-            "workstudy-token",
+            "broosket-user",
+            "broosket-account",
+            "broosket-token",
             "user",
             "password",
             "token",
@@ -23,7 +23,7 @@
 
     // Auto-save interval: every 30 minutes while logged in
     const AUTO_SAVE_INTERVAL_MS = 30 * 60 * 1000;
-    const LAST_SAVED_KEY = "workstudy-last-cloud-save";
+    const LAST_SAVED_KEY = "broosket-last-cloud-save";
     const CLOUD_LIMIT_BYTES = 10 * 1024 * 1024; // 10 MB cloud save limit
 
     class CloudSaveManager {
@@ -41,18 +41,18 @@
         getCurrentUser() {
             try {
                 if (
-                    window.WorkStudyAuth &&
-                    typeof window.WorkStudyAuth
+                    window.BroosketAuth &&
+                    typeof window.BroosketAuth
                         .getCurrentUser ===
                         "function"
                 ) {
-                    return window.WorkStudyAuth
+                    return window.BroosketAuth
                         .getCurrentUser();
                 }
 
                 const storedUser =
                     localStorage.getItem(
-                        "workstudy-user"
+                        "broosket-user"
                     );
 
                 if (!storedUser) {
@@ -86,7 +86,7 @@
         getAuthToken() {
             try {
                 return localStorage.getItem(
-                    "workstudy-token"
+                    "broosket-token"
                 );
             } catch (error) {
                 console.error(
@@ -168,12 +168,12 @@
 
                 account:
                     localStorage.getItem(
-                        "workstudy-account"
+                        "broosket-account"
                     ),
 
                 token:
                     localStorage.getItem(
-                        "workstudy-token"
+                        "broosket-token"
                     )
             };
         }
@@ -185,19 +185,19 @@
 
             if (
                 session.user &&
-                window.WorkStudyAuth &&
-                typeof window.WorkStudyAuth
+                window.BroosketAuth &&
+                typeof window.BroosketAuth
                     .setCurrentUser ===
                     "function"
             ) {
-                window.WorkStudyAuth
+                window.BroosketAuth
                     .setCurrentUser(
                         session.user
                     );
 
             } else if (session.user) {
                 localStorage.setItem(
-                    "workstudy-user",
+                    "broosket-user",
                     JSON.stringify(
                         session.user
                     )
@@ -206,14 +206,14 @@
 
             if (session.account) {
                 localStorage.setItem(
-                    "workstudy-account",
+                    "broosket-account",
                     session.account
                 );
             }
 
             if (session.token) {
                 localStorage.setItem(
-                    "workstudy-token",
+                    "broosket-token",
                     session.token
                 );
             }
@@ -867,7 +867,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "workstudy-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+                a.download = "broosket-backup-" + new Date().toISOString().slice(0, 10) + ".json";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -887,7 +887,7 @@
                 const parsed = JSON.parse(text);
                 const saveData = parsed.saveData || parsed;
                 const backup = this.getBackupFromSaveData(saveData);
-                if (!backup) throw new Error("File does not contain a valid WorkStudy backup.");
+                if (!backup) throw new Error("File does not contain a valid Broosket backup.");
 
                 const confirmed = window.confirm(
                     "⚠️ This will replace ALL local data with the file backup. Continue?"
@@ -1539,8 +1539,8 @@
         }
 
         // Fallback: download the backup to the user's Downloads folder.
-        // Browsers can't pick a folder like Downloads/WorkStudy, so it lands
-        // in Downloads as WorkStudy_backup.json (restorable via Import).
+        // Browsers can't pick a folder like Downloads/Broosket, so it lands
+        // in Downloads as Broosket_backup.json (restorable via Import).
         downloadBackupFile(saveData) {
             try {
                 const blob = new Blob(
@@ -1550,7 +1550,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "WorkStudy_backup.json";
+                a.download = "Broosket_backup.json";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -1656,7 +1656,7 @@
 
                 // Manual save failed: keep the user's data safe on their device.
                 if (!auto && result && this.downloadBackupFile(result.saveData)) {
-                    message += " Backup downloaded to your Downloads folder (WorkStudy_backup.json).";
+                    message += " Backup downloaded to your Downloads folder (Broosket_backup.json).";
                 }
 
                 this.updateStatus(message, "error");
@@ -1961,7 +1961,7 @@
             } catch {}
         });
 
-        window.WorkStudyCloudSave = cloudSave;
+        window.BroosketCloudSave = cloudSave;
     }
 
     if (

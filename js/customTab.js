@@ -2,10 +2,10 @@
     "use strict";
 
     const TAB_NAME_KEY =
-        "workstudy-custom-tab-name";
+        "broosket-custom-tab-name";
 
     const ICON_KEY =
-        "workstudy-custom-icon";
+        "broosket-custom-icon";
 
     function updateFavicon(iconUrl) {
         let favicon =
@@ -208,11 +208,11 @@ if (resetButton) {
     }
     function resetCustomTab() {
     localStorage.removeItem(
-        "workstudy-custom-tab-name"
+        "broosket-custom-tab-name"
     );
 
     localStorage.removeItem(
-        "workstudy-custom-icon"
+        "broosket-custom-icon"
     );
 
     window.location.reload();

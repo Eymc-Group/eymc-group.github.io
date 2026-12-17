@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorkStudy Update Required</title>
+<title>Broosket Update Required</title>
 <style>
 body{
     margin:0;
@@ -60,7 +60,7 @@ const isPwaSource = new URLSearchParams(location.search).get("source") === "pwa"
 if (isPwaSource) {
 
     content.innerHTML = `
-        <h1>⚠️ WorkStudy PWA Update Required</h1>
+        <h1>⚠️ Broosket PWA Update Required</h1>
 
         <p>
             This installed PWA is using the old URL.
@@ -92,14 +92,14 @@ if (isPwaSource) {
 } else {
 
     content.innerHTML = `
-        <h1>🚨 WorkStudy Has Moved</h1>
+        <h1>🚨 Broosket Has Moved</h1>
 
         <p>
             Please update your bookmark.
         </p>
 
         <p>
-            Remove <b>/WorkStudy</b> from the URL and use the new homepage instead.
+            Remove <b>/Broosket</b> from the URL and use the new homepage instead.
         </p>
 
         <a class="btn" href="../index.html">

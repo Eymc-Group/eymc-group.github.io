@@ -587,7 +587,7 @@
     // ── Recently Played ───────────────────────────────────────────────────
     var WS_RP_KEY  = "ws-recently-played";
     var WS_RP_MAX  = 10;
-    var WS_CACHE   = "workstudy-v3.2.9.52";
+    var WS_CACHE   = "broosket-v3.2.9.52";
 
     function wsGetRecent() {
         try { return JSON.parse(localStorage.getItem(WS_RP_KEY) || "[]"); } catch(e) { return []; }

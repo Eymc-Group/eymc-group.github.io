@@ -1,6 +1,6 @@
 {
-  "name": "WorkStudy",
-  "short_name": "WorkStudy",
+  "name": "Broosket",
+  "short_name": "Broosket",
   "description": "150+ free unblocked browser games, cloud saves, leaderboard, themes and web utilities — no download required.",
   "version": "3.21.89",
   "start_url": "/?source=pwa",
@@ -34,14 +34,14 @@
       "src": "img/screenshot-wide.png",
       "sizes": "1920x1080",
       "type": "image/png",
-      "label": "WorkStudy Home",
+      "label": "Broosket Home",
       "form_factor": "wide"
     },
     {
       "src": "img/screenshot-narrow.png",
       "sizes": "1080x1920",
       "type": "image/png",
-      "label": "WorkStudy Mobile",
+      "label": "Broosket Mobile",
       "form_factor": "narrow"
     }
   ],
@@ -72,7 +72,7 @@
 
   "scope_extensions": [
     { "origin": "https://eymc-group.github.io" },
-    { "origin": "https://workstudy-api.354271744.workers.dev" }
+    { "origin": "https://broosket-api.354271744.workers.dev" }
   ],
 
   "file_handlers": [
@@ -168,7 +168,7 @@
 
   "protocol_handlers": [
     {
-      "protocol": "web+workstudy",
+      "protocol": "web+broosket",
       "url": "/pages/iframe.html?url=%s"
     }
   ],
@@ -183,10 +183,10 @@
 
   "widgets": [
     {
-      "name": "WorkStudy Quick Launch",
-      "description": "Quick access to WorkStudy games and tools",
-      "tag": "workstudy-quick",
-      "template": "workstudy-widget",
+      "name": "Broosket Quick Launch",
+      "description": "Quick access to Broosket games and tools",
+      "tag": "broosket-quick",
+      "template": "broosket-widget",
       "ms_ac_template": "widgets/template.json",
       "data": "widgets/data.json",
       "type": "application/json",
@@ -194,7 +194,7 @@
         {
           "src": "img/screenshot-narrow.png",
           "sizes": "1080x1920",
-          "label": "WorkStudy Widget"
+          "label": "Broosket Widget"
         }
       ],
       "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }],
@@ -207,8 +207,8 @@
   "related_applications": [
     {
       "platform": "play",
-      "url": "https://play.google.com/store/apps/details?id=com.eymcgroup.workstudy",
-      "id": "com.eymcgroup.workstudy"
+      "url": "https://play.google.com/store/apps/details?id=com.eymcgroup.broosket",
+      "id": "com.eymcgroup.broosket"
     }
   ],
   "prefer_related_applications": false,

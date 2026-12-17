@@ -2,7 +2,7 @@
     "use strict";
 
     const VISITS_API =
-        "https://workstudy-visits.354271744.workers.dev";
+        "https://broosket-visits.354271744.workers.dev";
 
     async function recordVisit() {
         const counter =

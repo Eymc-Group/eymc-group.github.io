@@ -1,7 +1,7 @@
-// WorkStudy Service Worker — v3.21.89
+// Broosket Service Worker — v3.21.89
 // Offline-first: cache-then-network for all local assets, network-first for pages
 
-const CACHE_NAME   = "workstudy-v3.21.91";
+const CACHE_NAME   = "broosket-v3.21.91";
 const OFFLINE_PAGE = "/offline.html";
 const SCOPE        = "https://eymc-group.github.io/";
 
@@ -141,7 +141,7 @@ self.addEventListener("fetch", function (event) {
     if (req.method !== "GET") return;
 
     // Skip API calls, gfiles game assets (too large to cache en-masse), external CDNs
-    if (url.includes("workstudy-api.354271744.workers.dev")) return;
+    if (url.includes("broosket-api.354271744.workers.dev")) return;
     if (url.includes("eymc-group.github.io/gfiles/")) return;
     if (url.includes("api.rawg.io")) return;
     if (url.includes("en.wikipedia.org/api")) return;
@@ -155,7 +155,7 @@ self.addEventListener("fetch", function (event) {
     if (url.includes("github.com") && url.includes("/releases/")) return;
     if (url.includes("objects.githubusercontent.com")) return;
 
-    // Only intercept same-origin WorkStudy assets
+    // Only intercept same-origin Broosket assets
     if (!url.startsWith(SCOPE) && !url.startsWith("https://eymc-group.github.io")) return;
 
     var isHTML = req.headers.get("accept") && req.headers.get("accept").includes("text/html");
@@ -208,7 +208,7 @@ self.addEventListener("periodicsync", function (event) {
 
 async function refreshLeaderboardCache() {
     try {
-        const res = await fetch("https://workstudy-api.354271744.workers.dev/leaderboard", { cache: "no-store" });
+        const res = await fetch("https://broosket-api.354271744.workers.dev/leaderboard", { cache: "no-store" });
         if (res.ok) {
             const cache = await caches.open(CACHE_NAME);
             await cache.put("/pages/leaderboard.html",
@@ -235,15 +235,15 @@ async function checkForUpdates() {
 
 // ── Push Notifications ────────────────────────────────────────────────────
 self.addEventListener("push", function (event) {
-    let payload = { title: "WorkStudy", body: "Something new is waiting!", icon: "/img/icon-192.png", badge: "/img/icon-96.png", url: "/" };
+    let payload = { title: "Broosket", body: "Something new is waiting!", icon: "/img/icon-192.png", badge: "/img/icon-96.png", url: "/" };
     if (event.data) {
         try { Object.assign(payload, event.data.json()); } catch (e) { payload.body = event.data.text(); }
     }
     event.waitUntil(self.registration.showNotification(payload.title, {
         body: payload.body, icon: payload.icon, badge: payload.badge,
-        tag: "workstudy-push", renotify: true,
+        tag: "broosket-push", renotify: true,
         data: { url: payload.url },
-        actions: [{ action: "open", title: "Open WorkStudy" }, { action: "dismiss", title: "Dismiss" }]
+        actions: [{ action: "open", title: "Open Broosket" }, { action: "dismiss", title: "Dismiss" }]
     }));
 });
 
@@ -294,7 +294,7 @@ async function syncPendingScores() {
 
 function openSyncDB() {
     return new Promise(function (resolve, reject) {
-        const req = indexedDB.open("workstudy-sync", 1);
+        const req = indexedDB.open("broosket-sync", 1);
         req.onupgradeneeded = function (e) {
             e.target.result.createObjectStore("pending", { keyPath: "id", autoIncrement: true });
         };

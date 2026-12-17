@@ -2,11 +2,11 @@
     "use strict";
 
     const AUTH_KEYS = Object.freeze({
-        user: "workstudy-user",
-        theme: "workstudy-theme"
+        user: "broosket-user",
+        theme: "broosket-theme"
     });
 
-    const AUTH_EVENT_NAME = "workstudy:authchange";
+    const AUTH_EVENT_NAME = "broosket:authchange";
 
     function safeGetItem(key) {
         try {
@@ -163,7 +163,7 @@
         };
     }
 
-    window.WorkStudyAuth =
+    window.BroosketAuth =
         Object.freeze({
             AUTH_KEYS,
             getCurrentUser,

@@ -1,5 +1,5 @@
 /* =========================================================
-   WorkStudy styles
+   Broosket styles
    All colors come from the theme variables below. js/color.js
    changes these variables when you pick a theme, so every page
    and every button follows the theme automatically.
@@ -785,7 +785,7 @@ body:has(#websitePanel.open) {
 }
 
 /* ================================================================
-   RESPONSIVE / MOBILE  — WorkStudy
+   RESPONSIVE / MOBILE  — Broosket
    Breakpoints:
      xs  < 480px   (small phones)
      sm  < 640px   (phones)

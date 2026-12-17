@@ -1,4 +1,4 @@
-# WorkStudy — Claude Session Notes
+# Broosket — Claude Session Notes
 
 This folder contains notes, unfinished work, and session context for Claude AI sessions working on this project.
 
@@ -50,7 +50,7 @@ This folder contains notes, unfinished work, and session context for Claude AI s
 - From claudemessage.txt
 
 #### 8. Cloudflare Worker — ping endpoint update
-- Worker `workstudy-api` at `https://workstudy-api.354271744.workers.dev`
+- Worker `broosket-api` at `https://broosket-api.354271744.workers.dev`
 - Needs to persist `minutesOnGames` from ping body to KV store and leaderboard score
 - Status: NOT updated (online.js sends it, but Worker doesn't store/use it yet)
 
@@ -86,7 +86,7 @@ This folder contains notes, unfinished work, and session context for Claude AI s
 - RAWG.io: game cover images (no API key, public endpoint)
 - TMDB: movie search (via movies.html)
 - 2embed.cc, vidsrc.to, etc: streaming providers
-- Cloudflare Worker: `https://workstudy-api.354271744.workers.dev`
+- Cloudflare Worker: `https://broosket-api.354271744.workers.dev`
   - `/stats/ping` — POST: `{ sessionId, minutesOnSite, gamesPlayed, minutesOnGames }`
   - `/stats/visit` — POST visit record
   - `/leaderboard` — GET leaderboard data

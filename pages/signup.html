@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Sign Up - WorkStudy</title>
+    <title>Sign Up - Broosket</title>
     <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -176,7 +176,7 @@
 
         <div class="auth-brand">
             <h1>✨ Create account</h1>
-            <p>Join WorkStudy for free</p>
+            <p>Join Broosket for free</p>
         </div>
 
         <form id="signupForm" novalidate>
@@ -244,7 +244,7 @@
     <script>
         "use strict";
 
-        const API = "https://workstudy-api.354271744.workers.dev";
+        const API = "https://broosket-api.354271744.workers.dev";
 
         const statusEl = document.getElementById("status");
 
@@ -313,11 +313,11 @@
                     return;
                 }
 
-                if (data.token) localStorage.setItem("workstudy-token", data.token);
+                if (data.token) localStorage.setItem("broosket-token", data.token);
                 if (data.username || data.email) {
                     const account = { username: data.username || username, email: data.email || email };
-                    localStorage.setItem("workstudy-account", JSON.stringify(account));
-                    localStorage.setItem("workstudy-user",    JSON.stringify(account));
+                    localStorage.setItem("broosket-account", JSON.stringify(account));
+                    localStorage.setItem("broosket-user",    JSON.stringify(account));
                 }
 
                 setStatus("Account created! Redirecting...", "success");

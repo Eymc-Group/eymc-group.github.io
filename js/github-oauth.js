@@ -1,10 +1,10 @@
 (function () {
     "use strict";
 
-    const API = "https://workstudy-api.354271744.workers.dev";
+    const API = "https://broosket-api.354271744.workers.dev";
 
     function getToken() {
-        return localStorage.getItem("workstudy-token") || null;
+        return localStorage.getItem("broosket-token") || null;
     }
 
     function startLink() {
@@ -16,7 +16,7 @@
 
     async function unlink() {
         const token = getToken();
-        if (!token) { console.warn("WorkStudyGitHub.unlink: not logged in"); return; }
+        if (!token) { console.warn("BroosketGitHub.unlink: not logged in"); return; }
 
         const res  = await fetch(API + "/auth/github/unlink", {
             method: "POST",
@@ -105,7 +105,7 @@
         }
     }
 
-    window.WorkStudyGitHub = { startLink, unlink, checkStatus, refresh };
+    window.BroosketGitHub = { startLink, unlink, checkStatus, refresh };
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", wireButtons);

@@ -3,7 +3,7 @@ self.addEventListener(
     () => {
 
         console.log(
-            "WorkStudy Installed"
+            "Broosket Installed"
         );
 
     }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitHub Login - WorkStudy</title>
+    <title>GitHub Login - Broosket</title>
     <link rel="icon" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/color.js" defer></script>
@@ -17,7 +17,7 @@
     <script>
         "use strict";
 
-        const API = "https://workstudy-api.354271744.workers.dev";
+        const API = "https://broosket-api.354271744.workers.dev";
 
         function setStatus(msg) {
             document.getElementById("status").textContent = msg;
@@ -78,7 +78,7 @@
 
                 // Save session
                 if (data.token) {
-                    localStorage.setItem("workstudy-token", data.token);
+                    localStorage.setItem("broosket-token", data.token);
                 }
 
                 if (data.username || data.email) {
@@ -86,8 +86,8 @@
                         username: data.username || "",
                         email:    data.email    || ""
                     };
-                    localStorage.setItem("workstudy-account", JSON.stringify(account));
-                    localStorage.setItem("workstudy-user",    JSON.stringify(account));
+                    localStorage.setItem("broosket-account", JSON.stringify(account));
+                    localStorage.setItem("broosket-user",    JSON.stringify(account));
                 }
 
                 setStatus(intent === "link" ? "GitHub linked!" : "Signed in!");

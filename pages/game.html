@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title id="gameTitle">Game – WorkStudy</title>
+  <title id="gameTitle">Game – Broosket</title>
   <link rel="icon" href="../img/game.png">
   <script src="../js/color.js"></script>
   <script src="../js/customTab.js"></script>
@@ -117,7 +117,7 @@ var gameName   = localStorage.getItem("gameName")   || "Game";
 var gameUrl    = localStorage.getItem("gameUrl")    || "";
 var gameAuthor = localStorage.getItem("gameAuthor") || "";
 
-document.title = gameName + " – WorkStudy";
+document.title = gameName + " – Broosket";
 document.getElementById("gameLabel").textContent = gameName + (gameAuthor && gameAuthor !== "Unknown" ? "  ·  by " + gameAuthor : "");
 
 var frame = document.getElementById("websiteFrame");
@@ -147,7 +147,7 @@ function saveForOffline() {
   btn.disabled = true;
   btn.textContent = "⏳ Saving…";
 
-  var CACHE_NAME = "workstudy-v3.2.9.52";
+  var CACHE_NAME = "broosket-v3.2.9.52";
 
   if (!("caches" in window)) {
     btn.disabled = false;

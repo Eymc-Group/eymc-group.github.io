@@ -180,7 +180,7 @@ function testImage() {
             showTestResult(
                 "Image Loading",
                 true,
-                "The WorkStudy favicon loaded successfully."
+                "The Broosket favicon loaded successfully."
             );
         };
 
@@ -189,7 +189,7 @@ function testImage() {
             showTestResult(
                 "Image Loading",
                 false,
-                "The WorkStudy favicon could not be loaded."
+                "The Broosket favicon could not be loaded."
             );
         };
 
@@ -282,7 +282,7 @@ async function testCORS() {
     try {
         const response =
             await fetch(
-                "https://workstudy-api.354271744.workers.dev/",
+                "https://broosket-api.354271744.workers.dev/",
                 {
                     method: "GET",
                     cache: "no-store"

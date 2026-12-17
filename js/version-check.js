@@ -3,7 +3,7 @@
  *
  * If the page is being served from a local file (file://) or a non-GitHub
  * domain, fetch the live version.json from GitHub Pages and compare it to
- * the bundled WORKSTUDY_VERSION constant below.  If they differ, show a
+ * the bundled BROOSKET_VERSION constant below.  If they differ, show a
  * banner telling the user to download the latest zip.
  *
  * To update the offline version number after each release, bump

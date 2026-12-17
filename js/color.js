@@ -1,5 +1,5 @@
 /*
- * WorkStudy themes
+ * Broosket themes
  * One shared theme table. Every page that loads this file gets the saved theme
  * applied immediately (no flash), and index.html's settings panel calls
  * setTheme(name) to change it.
@@ -203,7 +203,7 @@ function setTheme(name) {
     applyTheme(name);
 
     try {
-        localStorage.setItem("workstudy-theme", name);
+        localStorage.setItem("broosket-theme", name);
     } catch (e) {}
 }
 
@@ -213,7 +213,7 @@ function setTheme(name) {
     let saved = null;
 
     try {
-        saved = localStorage.getItem("workstudy-theme");
+        saved = localStorage.getItem("broosket-theme");
     } catch (e) {}
 
     applyTheme(saved);

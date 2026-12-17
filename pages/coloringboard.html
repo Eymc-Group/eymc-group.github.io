@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Coloring Board — WorkStudy</title>
+<title>Coloring Board — Broosket</title>
 <link rel="icon" href="../img/favicon.png">
 <script src="../js/color.js"></script>
 <script src="../js/customTab.js" data-title="Coloring Board" data-icon="../img/favicon.png" defer></script>
@@ -711,13 +711,13 @@ function resizeCanvasPrompt() {
 function savePNG() {
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/png");
-  a.download = "workstudy-art.png";
+  a.download = "broosket-art.png";
   a.click();
 }
 function saveJPG() {
   const a = document.createElement("a");
   a.href = canvas.toDataURL("image/jpeg", 0.95);
-  a.download = "workstudy-art.jpg";
+  a.download = "broosket-art.jpg";
   a.click();
 }
 

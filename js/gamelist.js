@@ -1,5 +1,5 @@
 // =============================================================================
-// gamelist.js — Full list of games available in WorkStudy
+// gamelist.js — Full list of games available in Broosket
 //
 // Each entry has three fields:
 //   name   — display name shown on the game card and game page
@@ -8,7 +8,7 @@
 //
 // Sections:
 //   1. gfiles      — games hosted at eymc-group.github.io/gfiles (HTML5GameArchive fork)
-//   2. Legacy      — older embedded games hosted in WorkStudy itself
+//   2. Legacy      — older embedded games hosted in Broosket itself
 //   3. Bennett     — games added by Bennett, hosted in games/bennett/
 //   4. Imported    — manually imported games
 //   5. Other       — miscellaneous entries
@@ -167,7 +167,7 @@ const games = [
     { name: "Zombs Royale",                author: "End Game",                 path: "https://eymc-group.github.io/gfiles/games/zombsroyale/" },
 
     // =========================================================================
-    // Legacy — older embeds hosted inside WorkStudy (games/legacy-games/)
+    // Legacy — older embeds hosted inside Broosket (games/legacy-games/)
     // Relative paths work offline via service worker cache.
     // =========================================================================
 

@@ -2,10 +2,10 @@
     "use strict";
 
     const app =
-        window.WorkStudyApp || {};
+        window.BroosketApp || {};
 
     const API_URL =
-        "https://workstudy-api.354271744.workers.dev";
+        "https://broosket-api.354271744.workers.dev";
 
     function ensureAppReady() {
         return Boolean(
@@ -17,16 +17,16 @@
     function getCurrentUser() {
         try {
             if (
-                window.WorkStudyAuth &&
-                typeof window.WorkStudyAuth.getCurrentUser ===
+                window.BroosketAuth &&
+                typeof window.BroosketAuth.getCurrentUser ===
                     "function"
             ) {
-                return window.WorkStudyAuth.getCurrentUser();
+                return window.BroosketAuth.getCurrentUser();
             }
 
             const storedUser =
                 localStorage.getItem(
-                    "workstudy-user"
+                    "broosket-user"
                 );
 
             if (!storedUser) {
@@ -232,12 +232,12 @@
         let success = false;
 
         if (
-            window.WorkStudyAuth &&
-            typeof window.WorkStudyAuth.setCurrentUser ===
+            window.BroosketAuth &&
+            typeof window.BroosketAuth.setCurrentUser ===
                 "function"
         ) {
             success =
-                window.WorkStudyAuth.setCurrentUser(
+                window.BroosketAuth.setCurrentUser(
                     userData
                 );
         }
@@ -245,7 +245,7 @@
         if (!success) {
             try {
                 localStorage.setItem(
-                    "workstudy-user",
+                    "broosket-user",
                     JSON.stringify({
                         username:
                             userData.username.trim(),
@@ -271,23 +271,23 @@
 
     function clearLocalAccountData() {
         if (
-            window.WorkStudyAuth &&
-            typeof window.WorkStudyAuth.clearCurrentUser ===
+            window.BroosketAuth &&
+            typeof window.BroosketAuth.clearCurrentUser ===
                 "function"
         ) {
-            window.WorkStudyAuth.clearCurrentUser();
+            window.BroosketAuth.clearCurrentUser();
         }
 
         localStorage.removeItem(
-            "workstudy-user"
+            "broosket-user"
         );
 
         localStorage.removeItem(
-            "workstudy-account"
+            "broosket-account"
         );
 
         localStorage.removeItem(
-            "workstudy-token"
+            "broosket-token"
         );
 
         localStorage.removeItem(
@@ -341,7 +341,7 @@
 
         const token =
             localStorage.getItem(
-                "workstudy-token"
+                "broosket-token"
             );
 
         if (
@@ -367,7 +367,7 @@
 
         const confirmed =
             window.confirm(
-                "Delete your WorkStudy account permanently? This cannot be undone."
+                "Delete your Broosket account permanently? This cannot be undone."
             );
 
         if (!confirmed) {
@@ -474,7 +474,7 @@
             closePanel();
 
             window.alert(
-                "Your WorkStudy account was deleted."
+                "Your Broosket account was deleted."
             );
 
             window.location.href =
@@ -502,7 +502,7 @@
         }
     }
 
-    function openWorkStudyEmbed() {
+    function openBroosketEmbed() {
         const siteWindow =
             window.open(
                 "about:blank",
@@ -518,7 +518,7 @@
         }
 
         siteWindow.document.title =
-            "WorkStudy";
+            "Broosket";
 
         siteWindow.document
             .documentElement
@@ -565,7 +565,7 @@
             window.location.href;
 
         siteFrame.title =
-            "WorkStudy";
+            "Broosket";
 
         siteFrame.style.display =
             "block";
@@ -599,7 +599,7 @@
     async function clearWebsiteData() {
         const warningOne =
             window.confirm(
-                "WARNING 1 OF 3\n\nDelete all local WorkStudy data stored on this mirror?"
+                "WARNING 1 OF 3\n\nDelete all local Broosket data stored on this mirror?"
             );
 
         if (!warningOne) {
@@ -725,7 +725,7 @@
                 );
 
             window.alert(
-                "All local WorkStudy data was deleted."
+                "All local Broosket data was deleted."
             );
 
             window.location.reload();
@@ -877,7 +877,7 @@
     }
 
     window.addEventListener(
-        "workstudy:authchange",
+        "broosket:authchange",
         updateAccountUI
     );
 
@@ -886,18 +886,18 @@
         function (event) {
             if (
                 event.key ===
-                    "workstudy-user" ||
+                    "broosket-user" ||
                 event.key ===
-                    "workstudy-account" ||
+                    "broosket-account" ||
                 event.key ===
-                    "workstudy-token"
+                    "broosket-token"
             ) {
                 updateAccountUI();
             }
         }
     );
 
-    window.WorkStudyApp =
+    window.BroosketApp =
         Object.assign(
             {},
             app,
@@ -909,7 +909,7 @@
                 login,
                 logout,
                 deleteAccount,
-                openWorkStudyEmbed,
+                openBroosketEmbed,
                 clearWebsiteData,
                 initialize
             }
@@ -936,8 +936,8 @@
     window.deleteAccount =
         deleteAccount;
 
-    window.openWorkStudyEmbed =
-        openWorkStudyEmbed;
+    window.openBroosketEmbed =
+        openBroosketEmbed;
 
     window.clearWebsiteData =
         clearWebsiteData;

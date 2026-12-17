@@ -6,7 +6,7 @@ function legacyConfirm() {
             "⚠️ You are about to visit the old EYMC Group website.\n\n" +
             "🎮 Old games\n" +
             "💬 Old chat\n" +
-            "👴 Ancient WorkStudy lore\n\n" +
+            "👴 Ancient Broosket lore\n\n" +
             "🚀 Continue?"
         );
 

@@ -1,4 +1,4 @@
-// searchbar.js — search + category tabs + recently played for WorkStudy games
+// searchbar.js — search + category tabs + recently played for Broosket games
 
 (function () {
     "use strict";
