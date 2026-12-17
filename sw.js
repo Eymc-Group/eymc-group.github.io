@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
     "/js/searchbar.js",
     "/js/status.js",
     "/img/favicon.png",
+    "/img/favicon.ico",
     "/img/icon-72.png",
     "/img/icon-96.png",
     "/img/icon-192.png",
