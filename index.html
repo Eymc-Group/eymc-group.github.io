@@ -419,20 +419,6 @@
             {label:'📂 File Runner', url:'pages/file-runner.html'},
         ];
 
-        function isUrl(str) {
-            return /^https?:\/\//i.test(str) || (/\./.test(str) && !/\s/.test(str) && str.length > 3);
-        }
-
-        function getSearchUrl(q) {
-            // If it looks like a URL, go to website viewer with that URL
-            if (isUrl(q)) {
-                var fullUrl = /^https?:\/\//i.test(q) ? q : 'https://' + q;
-                return 'pages/website.html?url=' + encodeURIComponent(fullUrl);
-            }
-            // Otherwise DuckDuckGo search through website viewer
-            return 'pages/website.html?url=' + encodeURIComponent('https://duckduckgo.com/?q=' + encodeURIComponent(q) + '&ia=web');
-        }
-
         function renderResults(q) {
             clearBtn.style.display = q ? 'block' : 'none';
             if (!q) { results.style.display='none'; results.innerHTML=''; return; }
@@ -444,18 +430,6 @@
                     return {label:'🎮 '+g.name, url:'pages/game.html', game:g};
                 });
             }
-
-            var searchUrl = getSearchUrl(q);
-            var searchLabel = isUrl(q) ? '🌐 Open "'+q+'"' : '🔍 Search "'+q+'" on DuckDuckGo';
-
-            var html = '';
-            // Web search / URL open always first
-            html += '<a href="'+searchUrl+'" style="display:flex;align-items:center;gap:10px;padding:9px 14px;text-decoration:none;color:var(--text,#e2e8f0);border-radius:8px;font-size:13px;font-family:\'Pusab\',system-ui,sans-serif;background:rgba(99,102,241,0.12);border-left:2px solid #6366f1;margin-bottom:2px;" onmouseover="this.style.background=\'rgba(99,102,241,0.22)\'" onmouseout="this.style.background=\'rgba(99,102,241,0.12)\'">'+searchLabel+'</a>';
-
-            // Page matches
-            pageMatches.forEach(function(m){
-                html += '<a href="'+m.url+'" style="display:flex;align-items:center;gap:10px;padding:8px 14px;text-decoration:none;color:var(--text,#e2e8f0);border-radius:8px;font-size:13px;font-family:\'Pusab\',system-ui,sans-serif;" onmouseover="this.style.background=\'rgba(255,255,255,0.08)\'" onmouseout="this.style.background=\'\'">'+m.label+'</a>';
-            });
 
             // Game matches — clicking sets localStorage then goes to game.html
             gameMatches.forEach(function(m){
