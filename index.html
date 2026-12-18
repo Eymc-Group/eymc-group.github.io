@@ -331,27 +331,28 @@
         <a class="bk-brand" href="index.html"><img src="img/icon-96.png" alt="" width="34" height="34"><span>Broosket</span></a>
         <div class="bk-label">Navigate</div>
     <div class="sidebar" id="mainSidebar">
-        <button type="button" onclick="location.href='games/index.html'">🎮 Games</button>
-        <button type="button" onclick="location.href='pages/apps.html'">🗂️ Apps</button>
-        <button type="button" class="online-only" onclick="location.href='pages/movies.html'">🎬 Movies &amp; Shows</button>
-        <button type="button" class="online-only" onclick="location.href='pages/chat/index.html'">💬 Chat</button>
-        <button type="button" onclick="location.href='pages/soundboard.html'">🔊 Soundboard</button>
-        <button type="button" onclick="location.href='pages/notepad.html'">📝 Notepad</button>
-        <button type="button" class="online-only" onclick="location.href='pages/website.html'">🌐 Website Viewer</button>
-        <button type="button" class="online-only" onclick="location.href='pages/proxy.html'">🫥 Proxies</button>
+        <button type="button" data-page="games/index.html" data-page-title="Games">🎮 Games</button>
+        <button type="button" data-page="pages/apps.html" data-page-title="Apps">🗂️ Apps</button>
+        <button type="button" class="online-only" data-page="pages/movies.html" data-page-title="Movies &amp; Shows">🎬 Movies &amp; Shows</button>
+        <button type="button" class="online-only" data-page="pages/chat/index.html" data-page-title="Chat">💬 Chat</button>
+        <button type="button" data-page="pages/soundboard.html" data-page-title="Soundboard">🔊 Soundboard</button>
+        <button type="button" data-page="pages/notepad.html" data-page-title="Notepad">📝 Notepad</button>
+        <button type="button" class="online-only" data-page="pages/website.html" data-page-title="Website Viewer">🌐 Website Viewer</button>
+        <button type="button" class="online-only" data-page="pages/proxy.html" data-page-title="Proxies">🫥 Proxies</button>
     </div>
         <div class="bk-label">More</div>
         <div class="bk-links">
-            <button type="button" id="updatesBtn" onclick="location.href='pages/updates.html'">📋 Updates</button>
-            <button type="button" id="leaderboardBtn" onclick="location.href='pages/leaderboard.html'">🏆 Leaderboard</button>
-            <button type="button" id="mirrorsBtn" onclick="location.href='pages/mirrors.html'">🌐 Mirrors</button>
-            <button type="button" id="supportBtn2" onclick="location.href='pages/support.html'">💜 Support</button>
+            <button type="button" id="updatesBtn" data-page="pages/updates.html" data-page-title="Updates">📋 Updates</button>
+            <button type="button" id="leaderboardBtn" data-page="pages/leaderboard.html" data-page-title="Leaderboard">🏆 Leaderboard</button>
+            <button type="button" id="mirrorsBtn" data-page="pages/mirrors.html" data-page-title="Mirrors">🌐 Mirrors</button>
+            <button type="button" id="supportBtn2" data-page="pages/support.html" data-page-title="Support">💜 Support</button>
         </div>
         <button type="button" class="bk-account" onclick="document.getElementById('settingsBtn').click()" title="Account &amp; settings">
             <span class="bk-avatar">🔥</span><span><b>Account</b><small>Sign in / settings</small></span>
         </button>
     </aside>
     <section class="bk-stage">
+    <div id="homeContent">
     <img class="bk-logo" src="img/icon-192.png" alt="Broosket logo" width="112" height="112">
     <h1 class="site-title">Broosket</h1>
     <p class="bk-tag">Your all-in-one hub 💥</p>
@@ -382,12 +383,12 @@
 
 
     <nav class="bk-tiles" aria-label="Quick links">
-        <a class="bk-tile" href="games/index.html"><span class="bk-ti">🎮</span>Games</a>
-        <a class="bk-tile" href="pages/apps.html"><span class="bk-ti">🗂️</span>Apps</a>
-        <a class="bk-tile online-only" href="pages/movies.html"><span class="bk-ti">🎬</span>Movies</a>
-        <a class="bk-tile online-only" href="pages/chat/index.html"><span class="bk-ti">💬</span>Chat</a>
-        <a class="bk-tile online-only" href="pages/website.html"><span class="bk-ti">🌐</span>Browser</a>
-        <a class="bk-tile" href="pages/notepad.html"><span class="bk-ti">📝</span>Notes</a>
+        <a class="bk-tile" href="games/index.html" data-page="games/index.html" data-page-title="Games"><span class="bk-ti">🎮</span>Games</a>
+        <a class="bk-tile" href="pages/apps.html" data-page="pages/apps.html" data-page-title="Apps"><span class="bk-ti">🗂️</span>Apps</a>
+        <a class="bk-tile online-only" href="pages/movies.html" data-page="pages/movies.html" data-page-title="Movies"><span class="bk-ti">🎬</span>Movies</a>
+        <a class="bk-tile online-only" href="pages/chat/index.html" data-page="pages/chat/index.html" data-page-title="Chat"><span class="bk-ti">💬</span>Chat</a>
+        <a class="bk-tile online-only" href="pages/website.html" data-page="pages/website.html" data-page-title="Website Viewer"><span class="bk-ti">🌐</span>Browser</a>
+        <a class="bk-tile" href="pages/notepad.html" data-page="pages/notepad.html" data-page-title="Notepad"><span class="bk-ti">📝</span>Notes</a>
     </nav>
 
 
@@ -528,8 +529,54 @@
             <div id="updateBanner" style="display:none;"></div>
         </div>
     </main>
+    </div>
+    <section id="pageView" class="bk-page-view" aria-label="Selected page" hidden>
+        <div class="bk-page-toolbar">
+            <span id="pageTitle">Page</span>
+            <button type="button" class="bk-page-home" onclick="showHomePage()">← Home</button>
+        </div>
+        <iframe id="pageFrame" title="Selected Broosket page"></iframe>
+    </section>
     </section>
     </div>
+
+    <script>
+    function openPageInFrame(path, title) {
+        var target = new URL(path, window.location.href);
+        if (target.origin !== window.location.origin) return;
+
+        var stage = document.querySelector(".bk-stage");
+        var home = document.getElementById("homeContent");
+        var pageView = document.getElementById("pageView");
+        var frame = document.getElementById("pageFrame");
+        document.getElementById("pageTitle").textContent = title || "Page";
+        home.hidden = true;
+        pageView.hidden = false;
+        stage.classList.add("page-open");
+        frame.src = target.href;
+    }
+
+    function showHomePage() {
+        var stage = document.querySelector(".bk-stage");
+        var frame = document.getElementById("pageFrame");
+        document.getElementById("pageView").hidden = true;
+        document.getElementById("homeContent").hidden = false;
+        stage.classList.remove("page-open");
+        frame.src = "about:blank";
+    }
+
+    document.addEventListener("click", function(event) {
+        var target = event.target.closest("[data-page]");
+        if (!target) return;
+        event.preventDefault();
+        openPageInFrame(target.dataset.page, target.dataset.pageTitle);
+    });
+
+    document.querySelector(".bk-brand").addEventListener("click", function(event) {
+        event.preventDefault();
+        showHomePage();
+    });
+    </script>
 
 
     <!-- Version badge — sits above Settings button bottom-right -->
