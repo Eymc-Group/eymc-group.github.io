@@ -23,18 +23,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://eymc-group.github.io/pages/shorts.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://eymc-group.github.io/pages/music.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <priority>0.8</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://eymc-group.github.io/pages/soundboard.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.7</priority>
@@ -105,19 +93,7 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://eymc-group.github.io/pages/yt-emulator.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <priority>0.6</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
     <loc>https://eymc-group.github.io/pages/coloringboard.html</loc>
-    <lastmod>2026-11-22</lastmod>
-    <priority>0.6</priority>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://eymc-group.github.io/pages/boardofcolor.html</loc>
     <lastmod>2026-11-22</lastmod>
     <priority>0.6</priority>
     <changefreq>monthly</changefreq>

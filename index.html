@@ -39,9 +39,9 @@
     <meta property="og:title" content="Broosket – Free Unblocked Games, Cloud Saves &amp; Web Tools | 2,000+ Games">
     <meta property="og:description" content="Play 2,000+ free unblocked browser games at school or work — Slope, Run 3, 1v1.LOL, BTD4, Cookie Clicker, Geometry Dash, Retro Bowl and more. Cloud saves, leaderboard, website viewer, themes. No download, no login required.">
     <meta property="og:url" content="https://eymc-group.github.io/">
-    <meta property="og:image" content="https://eymc-group.github.io/img/favicon.ico">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
+    <meta property="og:image" content="https://eymc-group.github.io/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Broosket logo – free unblocked games platform">
     <meta property="og:locale" content="en_US">
 
@@ -49,7 +49,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Broosket – Free Unblocked Games, Cloud Saves &amp; Web Tools | 2,000+ Games">
     <meta name="twitter:description" content="Play 2,000+ free unblocked browser games at school or work — Slope, Run 3, 1v1.LOL, BTD4, Cookie Clicker, Geometry Dash, Retro Bowl and more. No download, no login required.">
-    <meta name="twitter:image" content="https://eymc-group.github.io/img/favicon.ico">
+    <meta name="twitter:image" content="https://eymc-group.github.io/img/og.png">
     <meta name="twitter:image:alt" content="Broosket logo">
 
     <!-- ═══ Structured Data (JSON-LD) ═══ -->
@@ -105,12 +105,10 @@
       "itemListElement": [
         { "@type": "SiteNavigationElement", "position": 1, "name": "Games",          "url": "https://eymc-group.github.io/games/index.html" },
         { "@type": "SiteNavigationElement", "position": 2, "name": "Movies & Shows","url": "https://eymc-group.github.io/pages/movies.html" },
-        { "@type": "SiteNavigationElement", "position": 3, "name": "Music Player",  "url": "https://eymc-group.github.io/pages/music.html" },
-        { "@type": "SiteNavigationElement", "position": 4, "name": "Shorts",        "url": "https://eymc-group.github.io/pages/shorts.html" },
-        { "@type": "SiteNavigationElement", "position": 5, "name": "Leaderboard",   "url": "https://eymc-group.github.io/pages/leaderboard.html" },
-        { "@type": "SiteNavigationElement", "position": 6, "name": "Updates",       "url": "https://eymc-group.github.io/pages/updates.html" },
-        { "@type": "SiteNavigationElement", "position": 7, "name": "Support",       "url": "https://eymc-group.github.io/pages/support.html" },
-        { "@type": "SiteNavigationElement", "position": 8, "name": "Mirrors",       "url": "https://eymc-group.github.io/pages/mirrors.html" }
+        { "@type": "SiteNavigationElement", "position": 3, "name": "Leaderboard",   "url": "https://eymc-group.github.io/pages/leaderboard.html" },
+        { "@type": "SiteNavigationElement", "position": 4, "name": "Updates",       "url": "https://eymc-group.github.io/pages/updates.html" },
+        { "@type": "SiteNavigationElement", "position": 5, "name": "Support",       "url": "https://eymc-group.github.io/pages/support.html" },
+        { "@type": "SiteNavigationElement", "position": 6, "name": "Mirrors",       "url": "https://eymc-group.github.io/pages/mirrors.html" }
       ]
     }
     </script>
@@ -135,7 +133,7 @@
     <link rel="alternate" hreflang="en" href="https://eymc-group.github.io/">
 
     <!-- ═══ Theme ═══ -->
-    <meta name="theme-color" content="#6b21a8">
+    <meta name="theme-color" content="#c2410c">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
 
@@ -245,6 +243,7 @@
     <script src="js/online.js" defer></script>
     <script src="js/version-check.js" defer></script>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
     <!-- ── Offline Detection ─────────────────────────────────────────────── -->
     <script>
     (function () {
@@ -301,12 +300,12 @@
     </script>
 
 </head>
-<body>
+<body class="bk-home">
 
     <!-- ── PWA Install Banner ───────────────────────────────────────────── -->
     <div id="pwa-install-banner" style="display:none;position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:9999;
-         background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border-radius:20px;padding:14px 18px;
-         align-items:center;gap:12px;box-shadow:0 8px 40px rgba(124,58,237,.6);max-width:calc(100vw - 24px);width:400px;
+         background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:20px;padding:14px 18px;
+         align-items:center;gap:12px;box-shadow:0 8px 40px rgba(255,122,26,.45);max-width:calc(100vw - 24px);width:400px;
          font-family:'Pusab',system-ui,sans-serif;font-size:13px;backdrop-filter:blur(10px);">
         <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
             <img src="img/icon-96.png" alt="" style="width:48px;height:48px;border-radius:12px;border:2px solid rgba(255,255,255,0.3);">
@@ -315,7 +314,7 @@
             <div style="font-weight:700;font-size:14px;margin-bottom:2px;">Install Broosket</div>
             <div style="opacity:.85;font-size:12px;">Add to home screen &amp; play offline</div>
             <div style="display:flex;gap:8px;margin-top:10px;">
-                <button onclick="installPWA()" style="flex:1;background:#fff;color:#7c3aed;border:none;border-radius:10px;
+                <button onclick="installPWA()" style="flex:1;background:#fff;color:#c2410c;border:none;border-radius:10px;
                     padding:8px 10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;">
                     📲 Install
                 </button>
@@ -327,7 +326,35 @@
         </div>
     </div>
 
+    <div class="bk-shell">
+    <aside class="bk-side" aria-label="Main navigation">
+        <a class="bk-brand" href="index.html"><img src="img/icon-96.png" alt="" width="34" height="34"><span>Broosket</span></a>
+        <div class="bk-label">Navigate</div>
+    <div class="sidebar" id="mainSidebar">
+        <button type="button" onclick="location.href='games/index.html'">🎮 Games</button>
+        <button type="button" onclick="location.href='pages/apps.html'">🗂️ Apps</button>
+        <button type="button" class="online-only" onclick="location.href='pages/movies.html'">🎬 Movies &amp; Shows</button>
+        <button type="button" class="online-only" onclick="location.href='pages/chat/index.html'">💬 Chat</button>
+        <button type="button" onclick="location.href='pages/soundboard.html'">🔊 Soundboard</button>
+        <button type="button" onclick="location.href='pages/notepad.html'">📝 Notepad</button>
+        <button type="button" class="online-only" onclick="location.href='pages/website.html'">🌐 Website Viewer</button>
+        <button type="button" class="online-only" onclick="location.href='pages/proxy.html'">🫥 Proxies</button>
+    </div>
+        <div class="bk-label">More</div>
+        <div class="bk-links">
+            <button type="button" id="updatesBtn" onclick="location.href='pages/updates.html'">📋 Updates</button>
+            <button type="button" id="leaderboardBtn" onclick="location.href='pages/leaderboard.html'">🏆 Leaderboard</button>
+            <button type="button" id="mirrorsBtn" onclick="location.href='pages/mirrors.html'">🌐 Mirrors</button>
+            <button type="button" id="supportBtn2" onclick="location.href='pages/support.html'">💜 Support</button>
+        </div>
+        <button type="button" class="bk-account" onclick="document.getElementById('settingsBtn').click()" title="Account &amp; settings">
+            <span class="bk-avatar">🔥</span><span><b>Account</b><small>Sign in / settings</small></span>
+        </button>
+    </aside>
+    <section class="bk-stage">
+    <img class="bk-logo" src="img/icon-192.png" alt="Broosket logo" width="112" height="112">
     <h1 class="site-title">Broosket</h1>
+    <p class="bk-tag">Your all-in-one hub 💥</p>
 <p class="site-desc">Broosket is a browser-based platform featuring games, cloud saves, customization, search tools, and web utilities. Explore content, save progress, and discover new experiences from one place.</p>
 
     <!-- Big Search Bar -->
@@ -346,25 +373,23 @@
             autocomplete="off" spellcheck="false"
             style="flex:1;background:none;border:none;outline:none;color:var(--text,#e2e8f0);
                 font-size:15px;font-family:'Pusab',system-ui,sans-serif;caret-color:var(--c1,#6366f1);">
+        <kbd class="bk-kbd" title="Press Ctrl+K to search">Ctrl K</kbd>
         <button id="bigSearchClear" onclick="document.getElementById('bigSearchInput').value='';document.getElementById('bigSearchResults').innerHTML='';document.getElementById('bigSearchResults').style.display='none';"
             style="background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:16px;padding:0 4px;display:none;">✕</button>
     </div>
     <div id="bigSearchResults" style="display:none;background:rgba(0,0,0,0.5);border-radius:14px;padding:8px 4px;margin-bottom:8px;max-height:280px;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);">
     </div>
 
-    <div class="sidebar" id="mainSidebar">
-        <button type="button" onclick="location.href='games/index.html'">🎮 Games</button>
-        <button type="button" onclick="location.href='pages/apps.html'">🗂️ Apps</button>
-        <button type="button" class="online-only" onclick="location.href='pages/movies.html'">🎬 Movies &amp; Shows</button>
-        <button type="button" class="online-only" onclick="location.href='pages/music.html'">🎵 Music Player</button>
-        <button type="button" class="online-only" onclick="location.href='pages/shorts.html'">📱 Shorts</button>
-        <button type="button" class="online-only" onclick="location.href='pages/yt-emulator.html'">📺 YouTube Emulator</button>
-        <button type="button" class="online-only" onclick="location.href='pages/chat/index.html'">💬 Chat</button>
-        <button type="button" onclick="location.href='pages/soundboard.html'">🔊 Soundboard</button>
-        <button type="button" onclick="location.href='pages/notepad.html'">📝 Notepad</button>
-        <button type="button" class="online-only" onclick="location.href='pages/website.html'">🌐 Website Viewer</button>
-        <button type="button" class="online-only" onclick="location.href='pages/proxy.html'">🫥 Proxies</button>
-    </div>
+
+    <nav class="bk-tiles" aria-label="Quick links">
+        <a class="bk-tile" href="games/index.html"><span class="bk-ti">🎮</span>Games</a>
+        <a class="bk-tile" href="pages/apps.html"><span class="bk-ti">🗂️</span>Apps</a>
+        <a class="bk-tile online-only" href="pages/movies.html"><span class="bk-ti">🎬</span>Movies</a>
+        <a class="bk-tile online-only" href="pages/chat/index.html"><span class="bk-ti">💬</span>Chat</a>
+        <a class="bk-tile online-only" href="pages/website.html"><span class="bk-ti">🌐</span>Browser</a>
+        <a class="bk-tile" href="pages/notepad.html"><span class="bk-ti">📝</span>Notes</a>
+    </nav>
+
 
     <script>
     // ── Big Search Bar ─────────────────────────────────────────────────────
@@ -378,9 +403,6 @@
             {label:'🎮 Games', url:'games/index.html'},
             {label:'🗂️ Apps', url:'pages/apps.html'},
             {label:'🎬 Movies & Shows', url:'pages/movies.html'},
-            {label:'🎵 Music Player', url:'pages/music.html'},
-            {label:'📱 Shorts', url:'pages/shorts.html'},
-            {label:'📺 YouTube Emulator', url:'pages/yt-emulator.html'},
             {label:'💬 Chat', url:'pages/chat/index.html'},
             {label:'🔊 Soundboard', url:'pages/soundboard.html'},
             {label:'🌐 Website Viewer', url:'pages/website.html'},
@@ -526,18 +548,15 @@
 
     <main class="main">
         <div class="welcome">
-            <h2>Welcome To Broosket</h2>
+            
             <p id="visitCount">👥 Total Visits: Loading...</p>
-            <div class="homepage-btn-row">
-                <button type="button" id="updatesBtn" onclick="location.href='pages/updates.html'">📋 Updates</button>
-                <button type="button" id="leaderboardBtn" onclick="location.href='pages/leaderboard.html'">🏆 Leaderboard</button>
-                <button type="button" id="mirrorsBtn" onclick="location.href='pages/mirrors.html'">🌐 Mirrors</button>
-                <button type="button" id="supportBtn2" onclick="location.href='pages/support.html'">💜 Support</button>
-            </div>
             <div id="onlineUsers">🟢 Loading...</div>
             <div id="updateBanner" style="display:none;"></div>
         </div>
     </main>
+    </section>
+    </div>
+
 
     <!-- Version badge — sits above Settings button bottom-right -->
     <div id="versionBadge" style="
@@ -581,6 +600,7 @@
             <span class="dropdownArrow" data-dropdown="themesDropdown" aria-expanded="false" role="button" tabindex="0">›</span>
         </div>
         <div id="themesDropdown" class="dropdownContent">
+            <button type="button" onclick="setTheme('explosion')">💥 Explosion</button>
             <button type="button" onclick="setTheme('blue')">🔵 Blue</button>
             <button type="button" onclick="setTheme('green')">🟢 Green</button>
             <button type="button" onclick="setTheme('red')">🔴 Red</button>
@@ -1035,6 +1055,9 @@
         <div id="time">🕒 Loading...</div>
         <div id="battery">🔋 Loading...</div>
     </div>
+<script>
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();var i=document.getElementById("bigSearchInput");if(i){i.focus();i.select();}}});
+</script>
 <script src="js/editmode.js" defer></script>
 </body>
 </html>

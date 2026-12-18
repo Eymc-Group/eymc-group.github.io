@@ -3,17 +3,17 @@
    All colors come from the theme variables below. js/color.js
    changes these variables when you pick a theme, so every page
    and every button follows the theme automatically.
-   The values here are the default (purple) look.
+   The values here are the default (explosion: orange + dark orange) look.
    ========================================================= */
 
 :root {
-    --bg: radial-gradient(circle at top left, #8b5cf640 0%, transparent 35%), radial-gradient(circle at bottom right, #a855f740 0%, transparent 35%), #1a0d24;
-    --c1: #6b21a8;
-    --c2: #a855f7;
-    --text: #ead5ff;
-    --glow: 0 0 20px rgba(168, 85, 247, .5), 0 0 40px rgba(168, 85, 247, .3);
-    --input: #2b1f3d;
-    --panel: #1c1328;
+    --bg: radial-gradient(circle at 12% 8%, #ff6a0055 0%, transparent 38%), radial-gradient(circle at 88% 92%, #b4350a66 0%, transparent 40%), radial-gradient(circle at 50% 110%, #ff8c2a33 0%, transparent 45%), #140703;
+    --c1: #c2410c;
+    --c2: #ff7a1a;
+    --text: #ffe8d1;
+    --glow: 0 0 20px rgba(255, 122, 26, .55), 0 0 44px rgba(194, 65, 12, .4);
+    --input: #c2410c;
+    --panel: #251008;
 }
 
 @font-face {

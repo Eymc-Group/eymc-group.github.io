@@ -4,12 +4,16 @@ This folder contains notes, unfinished work, and session context for Claude AI s
 
 ---
 
+## 🔥 Fire update (Dec 2026)
+- Theme "explosion" (orange #ff7a1a + dark orange #c2410c) is default (js/color.js, css/style.css); old purple users migrate once.
+- Homepage = sidebar + hero + quick tiles (css/home.css, scoped to body.bk-home). Music, Shorts, YT Emulator deleted.
+- Icons/store art regenerated from the nuke logo; favicon.ico is the user's own file. No version bump (user rule).
+
 ## 🏗️ Current State (Session Nov 2026)
 
 ### ✅ Completed This Session
 - iOS app-icon style game cards (gamebuttons.js v4)
 - iOS app-icon style apps.html
-- Shorts: real YT video IDs, wide/vertical format support
 - Leaderboard: time on site + time on games columns, 🕹️ Game Time tab
 - Offline mode toggle on homepage (disables online-only features)
 - game.html: session time tracking (ws-game-start, ws-minutes-on-games)

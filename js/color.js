@@ -8,6 +8,12 @@
  */
 
 const THEMES = {
+    explosion: {
+        bg: "radial-gradient(circle at 12% 8%,#ff6a0055 0%,transparent 38%), radial-gradient(circle at 88% 92%,#b4350a66 0%,transparent 40%), radial-gradient(circle at 50% 110%,#ff8c2a33 0%,transparent 45%), #140703",
+        c1: "#c2410c", c2: "#ff7a1a", text: "#ffe8d1", input: "#c2410c",
+        glow: "0 0 20px rgba(255,122,26,.55), 0 0 44px rgba(194,65,12,.4)",
+        panel: "#251008"
+    },
     blue: {
         bg: "radial-gradient(circle at top left,#3b82f640 0%,transparent 35%), radial-gradient(circle at bottom right,#2563eb40 0%,transparent 35%), #0f172a",
         c1: "#2563eb", c2: "#60a5fa", text: "#dbeafe", input: "#2563eb",
@@ -178,7 +184,7 @@ const THEMES = {
     }
 };
 
-const DEFAULT_THEME = "purple";
+const DEFAULT_THEME = "explosion";
 
 /* Sets the theme colors as CSS variables; style.css does the rest. */
 function applyTheme(name) {
@@ -214,6 +220,15 @@ function setTheme(name) {
 
     try {
         saved = localStorage.getItem("broosket-theme");
+    } catch (e) {}
+
+    // One-time move from the old purple default to the new explosion theme.
+    try {
+        if ((!saved || saved === "purple") && !localStorage.getItem("bk-fire-migrated")) {
+            saved = "explosion";
+            localStorage.setItem("broosket-theme", saved);
+            localStorage.setItem("bk-fire-migrated", "1");
+        }
     } catch (e) {}
 
     applyTheme(saved);
