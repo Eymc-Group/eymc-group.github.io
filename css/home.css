@@ -235,7 +235,7 @@ body.bk-home #onlineUsers { margin-top: 4px; }
 .bk-stage.page-open {
     align-items: stretch;
     justify-content: flex-start;
-    padding: 64px 18px 22px;
+    padding: 0;
     overflow: hidden;
 }
 .bk-stage.page-open > #pageView {
@@ -246,36 +246,17 @@ body.bk-home #onlineUsers { margin-top: 4px; }
     max-width: none;
     min-height: 0;
     overflow: hidden;
-    border: 1px solid rgba(255, 140, 50, .2);
-    border-radius: 16px;
-    background: rgba(0, 0, 0, .35);
 }
-.bk-page-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-    padding: 8px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
-    font-size: 13px;
-}
-.bk-page-toolbar span { flex: 1; }
-.bk-page-home {
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 8px;
-    padding: 6px 10px;
-    background: rgba(255, 255, 255, .08);
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-}
-.bk-page-home:hover { background: rgba(255, 122, 26, .25); }
 #pageFrame {
     flex: 1;
     width: 100%;
     min-height: 0;
     border: 0;
-    background: var(--panel, #140703);
+    background: transparent;
+}
+body.embedded-page-open #settingsBtn,
+body.embedded-page-open #versionBadge {
+    display: none !important;
 }
 
 /* ── Floating controls ── */
@@ -313,8 +294,8 @@ body.bk-home #statusPanel {
     body.bk-home { height: auto; overflow: auto; }
     .bk-shell { display: flex; flex-direction: column-reverse; height: auto; }
     .bk-stage { padding: 74px 16px 12px; justify-content: flex-start; overflow: visible; }
-    .bk-stage.page-open { min-height: 78vh; padding: 74px 12px 12px; overflow: visible; }
-    .bk-stage.page-open > #pageView { min-height: 70vh; }
+    .bk-stage.page-open { min-height: 100vh; padding: 0; overflow: hidden; }
+    .bk-stage.page-open > #pageView { min-height: 100vh; }
     .bk-side {
         border-right: 0;
         border-top: 1px solid rgba(255, 140, 50, .14);
